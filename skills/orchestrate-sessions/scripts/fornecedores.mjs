@@ -443,7 +443,59 @@ const gemini = {
   }),
 };
 
-export const FORNECEDORES = { claude, codex, local, vibe, gemini };
+// Antigravity CLI (`agy`, 2026-11-30): o da Google para as contas pessoais (Free, Pro, Ultra). O login fica no cofre do
+// sistema e só se faz com interface; uma chave da Gemini API só lhe serve com as definições dele mudadas. O pedido vai
+// nos argumentos (`agy -p` não lê o stdin), por isso o binário corre direto, sem o cmd.exe. O modo vai sempre pedido:
+// sem ele, `agy -p` corre em `auto` onde o há (knowledge/ia/agentes/agentes-de-codigo-sem-interface.md).
+const antigravity = {
+  nome: "Antigravity CLI",
+  comando: "agy",
+  variavelComando: "PAR_AGY",
+  padraoModelo: MODELO_SIMPLES,
+  ajudaModelo: "um nome do `agy models`, como gemini-4-argon-high",
+  modeloProprio: true,
+  pedidoNosArgumentos: true,
+  variavelConta: null,
+  variaveisQueGanham: [],
+  ambiente: ["GOOGLE_GEMINI_BASE_URL", "AGY_ADC_AUTH"],
+  ambienteSemInterface: { RETOMA_SEM_INTERFACE: "1" },
+  contas: () => [],
+  candidatos: (env, plataforma) =>
+    plataforma === "win32"
+      ? (env.LOCALAPPDATA ? [join(env.LOCALAPPDATA, "agy", "bin", "agy.exe")] : [])
+      : [join(homedir(), ".local", "bin", "agy")],
+
+  argumentos({ modelo, sessao = null, soLeitura = true, texto }) {
+    if (!MODELO_SIMPLES.test(modelo)) throw new Error(`modelo inválido no Antigravity CLI: ${modelo}`);
+    if (sessao !== null && !ID_SESSAO.test(sessao)) throw new Error(`id de sessão inválido: ${sessao}`);
+    if (typeof texto !== "string" || !texto.trim()) throw new Error("falta o pedido do par");
+    const args = ["-p", texto, "--output-format", "stream-json", "--mode", soLeitura ? "plan" : "accept-edits"];
+    if (sessao) args.push("--conversation", sessao);
+    else args.push("--model", modelo);
+    return args;
+  },
+
+  // O `result` traz o `conversation_id`, o `status` («SUCCESS» ou «ERROR»), a `response` inteira e o `error`.
+  lerSaida(stdout, codigo, stderr = "") {
+    const { eventos, soltas } = linhasJson(stdout);
+    const fim = eventos.findLast((e) => e.event === "result")?.result;
+    const sessao =
+      [fim, ...eventos].map((e) => e?.conversation_id).find((id) => typeof id === "string") ?? null;
+    const texto = typeof fim?.response === "string" ? fim.response.trim() : "";
+    if (codigo === 0 && fim?.status === "SUCCESS" && texto) return { texto, sessao, limite: null, erro: null };
+    const indicios = resumir([typeof fim?.error === "string" ? fim.error : null, ...soltas, stderr]);
+    return falhaDaVolta(eventos, indicios, { texto, sessao, codigo });
+  },
+
+  capacidades: ({ soLeitura }) => ({
+    leFicheiros: true,
+    linha: soLeitura
+      ? "Estás em modo de plano, só de leitura: lês os ficheiros do projeto, mas não alteras nada."
+      : "Podes editar ficheiros dentro da pasta do projeto, mas só quando a mensagem o pedir de forma explícita e isso couber no teu papel. Não contes com os comandos da shell: precisam de aprovação e aqui ninguém aprova.",
+  }),
+};
+
+export const FORNECEDORES = { claude, codex, local, vibe, gemini, antigravity };
 
 const SINAL_DE_LIMITE = /usage limit|rate[ _-]?limit|limit reached|hit your (?:\w+ )?limit|limite de uso/i;
 

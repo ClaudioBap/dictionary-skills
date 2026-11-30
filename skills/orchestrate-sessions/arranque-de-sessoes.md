@@ -5,7 +5,7 @@
 Corre a partir da pasta da skill:
 
 ```sh
-node scripts/delegacao.mjs --inventario --permitir claude,codex,ollama,vibe,gemini
+node scripts/delegacao.mjs --inventario --permitir claude,codex,ollama,vibe,gemini,antigravity
 ```
 
 A lista em `--permitir` é um exemplo. Usa os identificadores dos fornecedores que a resposta P11 autoriza para este trabalho. Sem lista de fornecedores autorizados, o inventário continua visível e as opções de papéis ficam indisponíveis. A resposta JSON devolve `portal`, `origem`, `agente`, `modelos`, a autonomia conhecida e as perguntas. Mostra a mensagem de `confirmar_modelos` inteira antes de perguntar. A caixa de perguntas do portal ou a conversa local apresenta a mesma lista. Credenciais e autenticação ficam no agente ou na ferramenta do fornecedor.
@@ -14,7 +14,7 @@ O comando procura o agente em `<base>/cid/agente/agente.mjs`. Se a instalação 
 
 Se faltar um modelo conhecido e configurado para abertura manual, indica onde validar a ligação. Depois de a pessoa confirmar a ligação e o nome exato do modelo, atualiza a lista com `--modelo-manual <fornecedor> <conta> <subscricao|api|local> <modelo>`. Esta opção usa referências públicas e habilita abertura manual. Podes repeti-la para mais do que um modelo. Conserva o estado mais recente do agente quando ele já conhece a combinação.
 
-Cada modelo vem com `recomendacao` e `sugeridos` (`scripts/recomendacoes.mjs`, cada linha com a entrada da base que a sustenta). A mensagem de `confirmar_modelos` já os mostra e, quando o Mistral Vibe ou o Gemini estão configurados, pergunta se a pessoa os quer usar e para quê. Na pergunta dos papéis, propõe os sugeridos de cada modelo à luz do trabalho; a pessoa confirma ou muda. O Vibe e o Gemini podem vir sem modelo: usam o deles (`modelo: null`).
+Cada modelo vem com `recomendacao` e `sugeridos` (`scripts/recomendacoes.mjs`, cada linha com a entrada da base que a sustenta). A mensagem de `confirmar_modelos` já os mostra e, quando o Mistral Vibe, o Gemini ou o Antigravity estão configurados, pergunta se a pessoa os quer usar e para quê. Na pergunta dos papéis, propõe os sugeridos de cada modelo à luz do trabalho; a pessoa confirma ou muda. O Vibe, o Gemini e o Antigravity podem vir sem modelo: usam o deles (`modelo: null`).
 
 Pergunta pelos papéis de cada combinação elegível de conta e modelo. Uma combinação pode ter vários papéis, ou ficar de fora. A capacidade `delegar` indica que o agente pode abrir essa combinação, e cada papel disponível vem declarado nas capacidades. Propõe os modos depois de saber que sessões entram. Só oferece abrir todas de forma delegada se cada sessão escolhida o suportar. Para o modo misto, confirma por sessão as combinações escolhidas, o modo e as dependências. Guarda as decisões em `sessoes.md` e `estado.json`. O campo `papeis_modelos` usa o `id` de cada modelo devolvido pelo comando como chave e uma lista dos papéis escolhidos como valor. Mantém `papeis_contas` para trabalhos que já o usam. Para a retoma antiga, uma conta sem executor só pode aparecer como planeadora ou verificadora. Uma mudança de modelo continua dependente da escolha de papéis da pessoa.
 
