@@ -30,7 +30,7 @@ const FALSO = join(AQUI, "teste", "claude-falso.mjs");
 const CODEX_FALSO = join(AQUI, "teste", "codex-falso.mjs");
 const VIBE_FALSO = join(AQUI, "teste", "vibe-falso.mjs");
 const claude = FORNECEDORES.claude;
-const { codex, local, vibe } = FORNECEDORES;
+const { codex, local, vibe, gemini } = FORNECEDORES;
 const WINDOWS = process.platform === "win32";
 const criadas = [];
 after(() => {
@@ -396,7 +396,7 @@ test("erros de uso: código 2", () => {
   assert.equal(abrir(c, "x", ["--subscricao", "conta-9"]).codigo, 2);
   assert.equal(abrir(c, "Nome Mau").codigo, 2);
   assert.equal(abrir(c, "x", ["--voltas", "21"]).codigo, 2);
-  assert.equal(c.par(["abrir", "--trabalho", c.trabalho, "--nome", "y", "--par", "gemini:pro", "--forma", "verificar", "--pasta", c.projeto]).codigo, 2);
+  assert.equal(c.par(["abrir", "--trabalho", c.trabalho, "--nome", "y", "--par", "copilot:pro", "--forma", "verificar", "--pasta", c.projeto]).codigo, 2);
   assert.equal(abrir(c, "x").codigo, 0);
   assert.equal(abrir(c, "x").codigo, 2);
   assert.equal(c.par(["dizer", "--trabalho", c.trabalho, "--nome", "nao-ha", "--texto-ficheiro", c.mensagem("a")]).codigo, 2);
@@ -516,6 +516,34 @@ test("argumentos do vibe: em leitura só ler e pesquisar, em escrita accept-edit
   const seguinte = vibe.argumentos({ modelo: "mistral-large-4-0", sessao: "5e55a0b1-1111", soLeitura: false });
   assert.deepEqual(seguinte, ["-p", "--output", "text", "--approval-policy", "accept-edits", "--resume", "5e55a0b1-1111"]);
   assert.ok(!primeira.includes("--auto-approve") && !seguinte.includes("--auto-approve"));
+});
+
+test("argumentos do gemini: plan para ler, auto_edit para escrever, o modelo só na sessão nova e nunca --skip-trust", () => {
+  const primeira = gemini.argumentos({ modelo: "flash" });
+  assert.deepEqual(primeira, ["-o", "stream-json", "--approval-mode", "plan", "-m", "flash"]);
+  const seguinte = gemini.argumentos({ modelo: "flash", sessao: "abc12345-0001", soLeitura: false });
+  assert.deepEqual(seguinte, ["-o", "stream-json", "--approval-mode", "auto_edit", "--resume", "abc12345-0001"]);
+  for (const a of [primeira, seguinte]) assert.ok(!a.includes("--skip-trust") && !a.includes("yolo"));
+  assert.throws(() => gemini.argumentos({ modelo: "um modelo" }), /modelo inválido/);
+});
+
+test("saída do gemini: junta os bocados do assistente, lê o id do init e diz o erro do result", () => {
+  const linha = (o) => JSON.stringify(o);
+  const bom = [
+    linha({ type: "init", session_id: "abc12345-0001", model: "flash" }),
+    linha({ type: "message", role: "user", content: "pergunta" }),
+    linha({ type: "message", role: "assistant", content: "Está ", delta: true }),
+    linha({ type: "message", role: "assistant", content: "aprovado.", delta: true }),
+    linha({ type: "result", status: "success", stats: {} }),
+  ].join("\n");
+  assert.deepEqual(gemini.lerSaida(bom, 0), { texto: "Está aprovado.", sessao: "abc12345-0001", limite: null, erro: null });
+  const mau = [
+    linha({ type: "init", session_id: "abc12345-0002", model: "pro" }),
+    linha({ type: "result", status: "error", error: { type: "API", message: "Permission denied for this project" } }),
+  ].join("\n");
+  const r = gemini.lerSaida(mau, 1);
+  assert.equal(r.sessao, "abc12345-0002");
+  assert.match(r.erro, /Permission denied/);
 });
 
 test("ambiente do par: lista fechada, com as variáveis do próprio fornecedor e nenhum token de fora", () => {

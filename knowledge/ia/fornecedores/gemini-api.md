@@ -7,12 +7,12 @@ fonte: "Documentação oficial da Google (aistudio.google.com/docs e docs.cloud.
 data_lancamento: null
 confianca: media
 verificado_em: 2026-11-26
-editado_em: 2026-11-26
+editado_em: 2026-11-30
 ---
 
 # Gemini API: modelos, batch, cache, grounding e dados
 
-**Resumo:** O que a API do Gemini oferece para trabalho em lote, cache, pesquisa na web, saída estruturada, ficheiros e voz, e a diferença entre o escalão grátis e o pago no uso dos dados.
+**Resumo:** O que a API do Gemini oferece para trabalho em lote, cache, pesquisa na web, saída estruturada, ficheiros, voz, imagens e vídeo, e a diferença entre o escalão grátis e o pago no uso dos dados.
 
 ## Conteúdo
 
@@ -25,6 +25,8 @@ editado_em: 2026-11-26
 - Files API: «per-file maximum size of 2 GB», até 20 GB por projeto, e «Files are automatically deleted after 48 hours.» Fonte: [Files API](https://aistudio.google.com/docs/files)
 - Live API: «The Live API enables low-latency, real-time voice and vision interactions with Gemini», por uma ligação WebSocket com estado, em 70 línguas, com interrupção pelo utilizador, chamadas a funções e Google Search. Quais os modelos de áudio nativo não foi confirmado. Fonte: [Live API](https://aistudio.google.com/docs/live-api)
 - Dados no escalão grátis (termos em vigor desde 2026-03-23): «Google uses the content you submit to the Services and any generated responses to provide, improve, and develop», e os termos desaconselham enviar dados sensíveis, confidenciais ou pessoais; revisores humanos podem lê-los. Nos serviços pagos, a Google não usa os prompts nem as respostas para melhorar os produtos. Fonte: [Terms](https://aistudio.google.com/docs/terms)
+- Imagens: «Nano Banana refers to the following models available in the Gemini API»: `gemini-nano-banana-2.1` (o de trabalho), `gemini-3.1-flash-lite-image` (o mais rápido e barato, sem várias imagens de referência nem edição em várias voltas), `gemini-3.1-flash-image` (Nano Banana 2), `gemini-3-pro-image` (o de topo) e `gemini-2.5-flash-image` (legado). O Imagen deixou de estar disponível na Gemini API (lido num resumo da última secção da página, não na frase original). Fonte: [Image generation](https://aistudio.google.com/docs/image-generation), consultada a 2026-11-30
+- Vídeo: «Gemini Omni Flash (`gemini-omni-1.2-flash`) is a fast, multimodal model for video generation», com vídeos de 3 a 15 segundos com áudio. «The Veo 3.1 Preview in the Gemini API has been shut down» a 22 de outubro de 2026; o Veo em GA ficou na plataforma empresarial da Google Cloud. A resolução máxima não foi confirmada. Fonte: [Video generation](https://aistudio.google.com/docs/video), consultada a 2026-11-30
 - Residência na UE (Vertex AI): «The European Union multi-region (`eu`) endpoint strictly covers data residency within EU member states.» Os endpoints globais «don't provide regional isolation or data residency guarantees». A multirregião UE está listada para os modelos Google (exceto Chirp 2) e para modelos de parceiros (Claude, Mistral, Codestral). Fonte: [Vertex AI data residency](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency)
 
 **Para uma skill:** um plano com o Gemini e dados de clientes usa o escalão pago e, para residência na UE, o endpoint `eu` da Vertex AI; o escalão grátis só serve dados públicos ou de teste.
