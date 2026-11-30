@@ -1,4 +1,5 @@
 import { chaveModelo, ID_FORNECEDOR, validarModeloManual } from "./inventario.mjs";
+import { recomendacaoDe } from "./recomendacoes.mjs";
 
 const PAPEIS = [
   { id: "planeador", nome: "Planeia" },
@@ -12,18 +13,33 @@ const ESTADOS = {
   indisponivel: ["indisponível", "indisponíveis"],
   "por-verificar": ["por verificar", "por verificar"],
 };
-const FORNECEDORES = { claude: "Claude", codex: "Codex", ollama: "Ollama", vibe: "Vibe", local: "Local" };
+const FORNECEDORES = {
+  claude: "Claude",
+  codex: "Codex",
+  ollama: "Ollama",
+  vibe: "Mistral Vibe",
+  gemini: "Gemini",
+  local: "Local",
+};
+// As ferramentas que a pessoa pode ter configurado à parte do Claude e do Codex: quando estão disponíveis, a pergunta
+// diz que estão e pergunta se as quer usar (o Cláudio, 2026-11-30).
+const A_PARTE = ["vibe", "gemini"];
 const POLITICA = "A política de dados do projeto ainda não permite usar este fornecedor.";
 
 const nomeDoFornecedor = (id) => FORNECEDORES[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
 const juntar = (nomes) => (nomes.length < 2 ? nomes.join("") : `${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)}`);
 const comPonto = (texto) => (/[.!?]$/.test(texto) ? texto : `${texto}.`);
 
+/** Uma ferramenta que escolhe o modelo quando não se diz nenhum (o Vibe e o Gemini): disponível, com capacidades. */
+const proprio = (m) => !m.modelo && m.estado === "disponivel" && m.capacidades.length > 0;
+const nomesDe = (m) => (m.modelo ? [m.modelo] : proprio(m) ? [MODELO_PROPRIO] : []);
+const MODELO_PROPRIO = "o modelo da ferramenta";
+
 function mostrarModelo(modelo, permitidos) {
   const politica = !permitidos.has(modelo.fornecedor);
   const impedimento = politica
     ? POLITICA
-    : modelo.estado !== "disponivel" || !modelo.modelo
+    : modelo.estado !== "disponivel" || (!modelo.modelo && !proprio(modelo))
       ? modelo.motivo ?? "Confirma o modelo e a disponibilidade da ligação."
       : null;
   const modos = ["manual", "delegar"].filter((modo) => modelo.capacidades.includes(modo));
@@ -31,6 +47,7 @@ function mostrarModelo(modelo, permitidos) {
     ? []
     : PAPEIS.filter((papel) => modelo.capacidades.includes(papel.id));
   const fornecedor = nomeDoFornecedor(modelo.fornecedor);
+  const recomendacao = recomendacaoDe(modelo);
   // «Ollama deste PC» já diz o fornecedor; «Principal» não.
   const ligacao = modelo.ligacao.startsWith(fornecedor) ? modelo.ligacao : `${fornecedor}, ${modelo.ligacao}`;
   const origem = `${ligacao} (${ACESSOS[modelo.acesso]})`;
@@ -40,9 +57,12 @@ function mostrarModelo(modelo, permitidos) {
     ...modelo,
     origem,
     detalhe,
-    linha: descrever(origem, modelo.modelo ? [modelo.modelo] : [], modelo.estado, detalhe),
+    linha: descrever(origem, nomesDe(modelo), modelo.estado, detalhe),
     papeis,
     modos: papeis.length ? modos.map((modo) => modo === "delegar" ? "delegada" : modo) : [],
+    // Para que serve melhor, com a entrada da base que o diz, e os papéis que isso sugere (a pessoa confirma).
+    recomendacao: recomendacao ? { texto: recomendacao.texto, fonte: recomendacao.fonte } : null,
+    sugeridos: recomendacao ? papeis.filter(({ id }) => recomendacao.papeis.includes(id)).map(({ id }) => id) : [],
   };
 }
 
@@ -54,15 +74,30 @@ function descrever(origem, nomes, estado, detalhe) {
   return [`${origem}: ${corpo}.`, ...detalhe].join(" ");
 }
 
-/** Uma linha por ligação e estado, com os modelos dela: cada dado aparece uma vez. */
+/**
+ * Uma linha por ligação e estado, com os modelos dela: cada dado aparece uma vez. Por baixo, para que serve melhor
+ * cada modelo disponível (uma linha por recomendação diferente).
+ */
 function linhasDosModelos(modelos) {
   const grupos = new Map();
   for (const m of modelos) {
     const chave = JSON.stringify([m.fornecedor, m.conta, m.acesso, m.estado, m.detalhe]);
-    if (!grupos.has(chave)) grupos.set(chave, { ...m, nomes: [] });
-    if (m.modelo) grupos.get(chave).nomes.push(m.modelo);
+    if (!grupos.has(chave)) grupos.set(chave, { ...m, nomes: [], recomendacoes: new Map() });
+    const g = grupos.get(chave);
+    g.nomes.push(...nomesDe(m));
+    if (m.estado === "disponivel" && m.recomendacao) {
+      const quem = g.recomendacoes.get(m.recomendacao.texto) ?? [];
+      g.recomendacoes.set(m.recomendacao.texto, [...quem, ...nomesDe(m)]);
+    }
   }
-  return [...grupos.values()].map((g) => `- ${descrever(g.origem, g.nomes, g.estado, g.detalhe)}`);
+  return [...grupos.values()].flatMap((g) => [
+    `- ${descrever(g.origem, g.nomes, g.estado, g.detalhe)}`,
+    ...[...g.recomendacoes].map(([texto, nomes]) =>
+      g.recomendacoes.size > 1 && nomes.length
+        ? `  - ${juntar(nomes)}: melhor para ${texto}.`
+        : `  - Melhor para ${texto}.`,
+    ),
+  ]);
 }
 
 export function perguntasDoInventario(inventario, { permitidos = [], nivel = null, perguntaAutonomia = [] } = {}) {
@@ -80,6 +115,13 @@ export function perguntasDoInventario(inventario, { permitidos = [], nivel = nul
   const avisoPortal = estado === "indisponivel"
     ? [[motivo ? `Não consegui usar Ligações. ${comPonto(motivo)}` : "O portal está indisponível.",
         "Podes verificar a ligação e atualizar a lista."].join(" ")]
+    : [];
+  // O Vibe e o Gemini configurados neste PC: a pessoa diz se os quer usar e para quê.
+  const aParte = [...new Set(modelos
+    .filter((m) => A_PARTE.includes(m.fornecedor) && m.estado === "disponivel")
+    .map((m) => nomeDoFornecedor(m.fornecedor)))];
+  const perguntaAParte = aParte.length
+    ? [`Tens também ${juntar(aParte)} configurado${aParte.length > 1 ? "s" : ""} neste PC. Queres usá-l${aParte.length > 1 ? "os" : "o"} neste trabalho? Diz-me para quê; as recomendações acima dizem em que são melhores.`]
     : [];
   const modos = new Set(elegiveis.flatMap((modelo) => modelo.modos));
   const opcoesPapeis = [{ id: "personalizar", nome: "Escolher papéis por modelo", acoes: "Também podes deixar de fora os modelos que não queres usar." }];
@@ -100,6 +142,7 @@ export function perguntasDoInventario(inventario, { permitidos = [], nivel = nul
         mensagem: [
           ...avisoPortal,
           ...linhas,
+          ...perguntaAParte,
           "Depois de confirmares os modelos, vou preparar um plano para a tua aprovação. O plano mostra quem planeia, executa e verifica, e como é aberta cada sessão.",
         ].join("\n"),
       },
@@ -107,7 +150,12 @@ export function perguntasDoInventario(inventario, { permitidos = [], nivel = nul
       ...(elegiveis.length ? [{
         id: "papeis_modelos",
         pergunta: "Que papel terá cada modelo neste trabalho?",
-        modelos: elegiveis.map(({ id, papeis, modos }) => ({ id, papeis, modos })),
+        modelos: elegiveis.map(({ id, papeis, modos, recomendacao, sugeridos }) => ({
+          id,
+          papeis,
+          modos,
+          ...(recomendacao ? { recomendacao: recomendacao.texto, sugeridos } : {}),
+        })),
         opcoes: opcoesPapeis,
       }, {
         id: "abertura_sessoes",

@@ -78,7 +78,7 @@ export function inventarioDoAgente({ caminho, soLocal, env = process.env, execut
   return { inventario: null, agente: null, estado: "indisponivel" };
 }
 
-async function modelosOllama(pedir) {
+async function modelosOllama(pedir, comCodex = false) {
   try {
     const r = await pedir("http://127.0.0.1:11434/api/tags", {
       redirect: "error",
@@ -89,7 +89,9 @@ async function modelosOllama(pedir) {
       if (Array.isArray(dados?.models))
         return dados.models.flatMap((modelo) => texto(modelo?.name) ? [{
           fornecedor: "ollama", conta: "local", ligacao: "Ollama deste PC", acesso: "local",
-          modelo: modelo.name, estado: "disponivel", capacidades: ["manual", "planeador", "verificador"],
+          modelo: modelo.name, estado: "disponivel",
+          // Executa pelo Codex, com ferramentas, quando ele está neste PC.
+          capacidades: ["manual", "planeador", "verificador", ...(comCodex ? ["executor"] : [])],
         }] : []);
     }
   } catch {
@@ -104,11 +106,16 @@ function perfisLocais(env) {
     const existe = comando !== adaptador.comando && existsSync(comando);
     const registadas = adaptador.contas(env);
     const contas = existe ? [{ id: PRINCIPAL, nome: "Principal" }, ...registadas] : registadas;
+    // O Vibe e o Gemini escolhem o modelo quando não se diz nenhum: instalados, estão disponíveis com o deles.
+    const proprio = adaptador.modeloProprio && existe;
     return contas.map((conta) => ({
-      fornecedor, conta: conta.id, ligacao: conta.nome, acesso: adaptador.variavelConta ? "subscricao" : "api", modelo: null,
-      estado: existe ? "por-verificar" : "indisponivel",
-      motivo: existe ? "Perfis encontrados no PC. Confirma o login e o modelo escolhido." : "Ferramenta indisponível neste PC.",
-      capacidades: [],
+      fornecedor, conta: conta.id, ligacao: conta.nome,
+      acesso: adaptador.variavelConta || adaptador.modeloProprio ? "subscricao" : "api", modelo: null,
+      estado: proprio ? "disponivel" : existe ? "por-verificar" : "indisponivel",
+      ...(proprio ? {} : {
+        motivo: existe ? "Perfis encontrados no PC. Confirma o login e o modelo escolhido." : "Ferramenta indisponível neste PC.",
+      }),
+      capacidades: proprio ? ["manual", ...FUNCOES] : [],
     }));
   });
 }
@@ -130,7 +137,7 @@ export async function obterInventario({
   const inventario = resultado.inventario ?? {
     versao: 1,
     portal: { estado: soLocal ? "ausente" : resultado.estado },
-    modelos: [...perfisLocais(env), ...await modelosOllama(pedir)],
+    modelos: [...perfisLocais(env), ...await modelosOllama(pedir, existsSync(executavel(FORNECEDORES.codex, env)))],
   };
   const modelos = new Map(inventario.modelos.map((modelo) => [chaveModelo(modelo), modelo]));
   for (const modelo of manuais) {

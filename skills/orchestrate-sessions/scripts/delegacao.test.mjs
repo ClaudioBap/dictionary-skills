@@ -78,7 +78,8 @@ test("o percurso local mostra perfis por verificar e deteta os modelos Ollama no
   assert.deepEqual(resultado.modelos.map(({ fornecedor, conta, acesso, modelo, estado }) => [fornecedor, conta, acesso, modelo, estado]), [
     ["codex", "principal", "subscricao", null, "por-verificar"],
     ["codex", "trabalho", "subscricao", null, "por-verificar"],
-    ["vibe", "principal", "api", null, "por-verificar"],
+    // O Vibe escolhe o modelo quando não se diz nenhum: instalado, está disponível com o dele.
+    ["vibe", "principal", "subscricao", null, "disponivel"],
     ["ollama", "local", "local", "qwen3:8b", "disponivel"],
   ]);
 });

@@ -13,7 +13,7 @@
 //   node par.mjs fechar --trabalho <pasta> --nome <par>
 //
 // Fornecedores (fornecedores.mjs): claude:<haiku|sonnet|opus|fable>, codex:<modelo>, local:<modelo do Ollama com etiqueta>
-// e vibe:<alias>.
+// vibe:<alias> e gemini:<modelo> (auto, pro, flash, flash-lite ou o nome completo).
 //
 // Códigos de saída: 0 feito; 1 o par falhou; 2 erro de uso; 3 a subscrição do par está sem quota; 4 acabaram as voltas.
 //

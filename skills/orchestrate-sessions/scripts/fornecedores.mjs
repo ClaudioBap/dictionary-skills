@@ -1,6 +1,6 @@
 // As ferramentas de IA com que o par.mjs fala, e as subscrições de cada uma neste PC: o Claude Code, o Codex CLI da
-// OpenAI (plano do ChatGPT), modelos abertos servidos pelo Ollama através do Codex (neste PC ou num servidor) e o
-// Mistral Vibe. Outra ferramenta entra com uma entrada nova em FORNECEDORES, com os mesmos campos e funções, sem mudar o
+// OpenAI (plano do ChatGPT), modelos abertos servidos pelo Ollama através do Codex (neste PC ou num servidor), o
+// Mistral Vibe e o Gemini CLI (2026-11-30). Outra ferramenta entra com uma entrada nova em FORNECEDORES, com os mesmos campos e funções, sem mudar o
 // par.mjs. Antes de pôr um fornecedor a ver um projeto, a resposta à P11 (Dados e conformidade) tem de o permitir.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -95,6 +95,7 @@ const claude = {
         "Read(~/.start-project-with-trust/**)",
         "Read(~/.codex/**)",
         "Read(~/.vibe/**)",
+        "Read(~/.gemini/**)",
       ],
     },
   },
@@ -334,6 +335,8 @@ const vibe = {
   variavelComando: "PAR_VIBE",
   padraoModelo: MODELO_SIMPLES,
   ajudaModelo: "um alias de modelo da configuração do Vibe",
+  // A ferramenta escolhe o modelo quando não se diz nenhum (o Mistral Large 4, por omissão).
+  modeloProprio: true,
   variavelConta: null,
   variaveisQueGanham: [],
   // A chave de que o Vibe precisa para entrar, quando não está no cofre do sistema: é a única que lhe chega.
@@ -377,7 +380,70 @@ const vibe = {
   }),
 };
 
-export const FORNECEDORES = { claude, codex, local, vibe };
+// Gemini CLI (2026-11-30). Uma conta por PC: o login da Google fica em ~/.gemini e a chave da Gemini API, se houver,
+// no ambiente. O pedido vai pelo stdin (fora de um terminal, o Gemini corre sem interface) e a saída é o stream-json,
+// com o id da sessão no evento `init` e a resposta em bocados (`message` do assistente com `delta`). Sem
+// --skip-trust: confiar na pasta é decisão da pessoa, no próprio Gemini. Desde 2026-06-18, uma conta pessoal da Google
+// passa pelo Antigravity CLI, e o Gemini CLI fica para o Gemini Code Assist das empresas
+// (knowledge/ia/agentes/agentes-de-codigo-sem-interface.md).
+const gemini = {
+  nome: "Gemini CLI",
+  comando: "gemini",
+  variavelComando: "PAR_GEMINI",
+  padraoModelo: MODELO_SIMPLES,
+  ajudaModelo: "auto, pro, flash, flash-lite ou o nome completo de um modelo Gemini",
+  // A ferramenta escolhe o modelo quando não se diz nenhum.
+  modeloProprio: true,
+  variavelConta: null,
+  variaveisQueGanham: [],
+  ambiente: ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI", "GOOGLE_CLOUD_PROJECT", "GOOGLE_CLOUD_LOCATION"],
+  ambienteSemInterface: { RETOMA_SEM_INTERFACE: "1" },
+  contas: () => [],
+  // No Windows, o JavaScript do pacote do npm corre com o node, sem passar pelo cmd.exe do gemini.cmd.
+  candidatos: (env, plataforma) =>
+    plataforma === "win32" && env.APPDATA
+      ? [join(env.APPDATA, "npm", "node_modules", "@google", "gemini-cli", "dist", "index.js")]
+      : [],
+
+  argumentos({ modelo, sessao = null, soLeitura = true }) {
+    if (!MODELO_SIMPLES.test(modelo)) throw new Error(`modelo inválido no Gemini CLI: ${modelo}`);
+    if (sessao !== null && !ID_SESSAO.test(sessao)) throw new Error(`id de sessão inválido: ${sessao}`);
+    const args = ["-o", "stream-json", "--approval-mode", soLeitura ? "plan" : "auto_edit"];
+    if (sessao) args.push("--resume", sessao);
+    else args.push("-m", modelo);
+    return args;
+  },
+
+  lerSaida(stdout, codigo, stderr = "") {
+    const { eventos, soltas } = linhasJson(stdout);
+    const sessao = eventos.find((e) => e.type === "init" && typeof e.session_id === "string")?.session_id ?? null;
+    const texto = eventos
+      .filter((e) => e.type === "message" && e.role === "assistant" && typeof e.content === "string")
+      .map((e) => e.content)
+      .join("")
+      .trim();
+    const fim = eventos.findLast((e) => e.type === "result");
+    if (codigo === 0 && fim?.status === "success" && texto) return { texto, sessao, limite: null, erro: null };
+    const indicios = resumir([
+      fim?.error?.message,
+      ...eventos.filter((e) => e.type === "error").map((e) => e.message),
+      ...soltas,
+      stderr,
+    ]);
+    return falhaDaVolta(eventos, indicios, { texto, sessao, codigo });
+  },
+
+  // Em `plan` lê; em `auto_edit` edita. O que acontece sem interface a um comando da shell (que pede aprovação) não
+  // está documentado: o par não conta com ele.
+  capacidades: ({ soLeitura }) => ({
+    leFicheiros: true,
+    linha: soLeitura
+      ? "Estás em modo de plano, só de leitura: lês os ficheiros do projeto, mas não alteras nada."
+      : "Podes editar ficheiros dentro da pasta do projeto, mas só quando a mensagem o pedir de forma explícita e isso couber no teu papel. Não contes com os comandos da shell: precisam de aprovação e aqui ninguém aprova.",
+  }),
+};
+
+export const FORNECEDORES = { claude, codex, local, vibe, gemini };
 
 const SINAL_DE_LIMITE = /usage limit|rate[ _-]?limit|limit reached|hit your (?:\w+ )?limit|limite de uso/i;
 
