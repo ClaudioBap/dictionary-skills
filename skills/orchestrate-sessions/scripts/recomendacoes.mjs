@@ -52,6 +52,12 @@ export const RECOMENDACOES = [
     fonte: "knowledge/ia/fornecedores/gemini-api.md, knowledge/ia/agentes/agentes-de-codigo-sem-interface.md",
   },
   {
+    fornecedor: "antigravity",
+    texto: "trabalhar com os modelos Gemini 4 numa conta pessoal da Google (Free, Pro ou Ultra), só com o login dele",
+    papeis: ["executor"],
+    fonte: "knowledge/ia/agentes/agentes-de-codigo-sem-interface.md",
+  },
+  {
     fornecedor: "ollama",
     texto: "rever e resumir sem o código sair do PC e sem custos; lento num PC sem GPU",
     papeis: ["verificador"],

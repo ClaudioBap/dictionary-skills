@@ -1,6 +1,6 @@
 ---
 id: ia/agentes/agentes-de-codigo-sem-interface
-titulo: "Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI)"
+titulo: "Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI, Antigravity)"
 seccao: "Construir com IA"
 paginas: []
 fonte: "Documentação oficial do Claude Code (code.claude.com), do Codex (learn.chatgpt.com) e do Mistral Vibe (docs.mistral.ai), ligada em cada ponto, consultada a 2026-11-27, páginas sem data; ajuda das próprias ferramentas (Claude Code, Codex CLI 0.172.0, Mistral Vibe 3.1.5) e corridas neste PC a 2026-11-27; o Gemini CLI e o resto do Vibe pela documentação e pelo código no GitHub, a 2026-11-30. Não vem do PDF."
@@ -10,9 +10,9 @@ verificado_em: 2026-11-27
 editado_em: 2026-11-30
 ---
 
-# Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI)
+# Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI, Antigravity)
 
-**Resumo:** Os quatro agentes de código correm sem interface com o pedido pelo stdin, devolvem eventos ou um relatório com o id da sessão e retomam a conversa por esse id, que é o que deixa uma sessão falar com outra. Mudam no que o modo só de leitura deixa fazer, em onde se lê o id e em como aparece uma paragem por limite de uso.
+**Resumo:** Os cinco agentes de código correm sem interface com o pedido pelo stdin, devolvem eventos ou um relatório com o id da sessão e retomam a conversa por esse id, que é o que deixa uma sessão falar com outra. Mudam no que o modo só de leitura deixa fazer, em onde se lê o id e em como aparece uma paragem por limite de uso.
 
 ## Conteúdo
 
@@ -54,13 +54,22 @@ editado_em: 2026-11-30
 - Aprovações: `--approval-mode` aceita `default`, `auto_edit`, `yolo` e `plan`. O que acontece sem interface a uma ferramenta que pede aprovação em `default` não está documentado, nem que `plan` só lê. `--skip-trust` confia na pasta só nessa corrida e salta a verificação; quem corre o Gemini por outra pessoa deixa-o de fora, para a pessoa decidir no Gemini se confia na pasta. Fonte: [CLI reference](https://geminicli.com/docs/cli/cli-reference)
 - Imagens: a extensão `nanobanana` instala-se com `gemini extensions install https://github.com/gemini-cli-extensions/nanobanana` e pede «the `NANOBANANA_API_KEY` environment variable with your Gemini API key»; dá comandos como `/generate`, `/edit` e `/diagram`. Vídeo: o README fala em ligar «media generation with Imagen, Veo or Lyria» por servidores MCP; esse caminho não foi confirmado. Fonte: [nanobanana](https://github.com/gemini-cli-extensions/nanobanana), [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)
 
+### Antigravity CLI
+
+- O que é: o sucessor do Gemini CLI para as contas pessoais da Google; o comando é `agy`. Instala-se com `curl -fsSL https://antigravity.google/cli/install.sh | bash` no macOS e no Linux (fica em `~/.local/bin/agy`) e com `irm https://antigravity.google/cli/install.ps1 | iex` no PowerShell (fica em `%LOCALAPPDATA%\agy\bin`). As definições ficam em `~/.gemini/antigravity-cli/settings.json`. Fonte: [Install](https://antigravity.google/docs/install?tab=cli), [Getting started](https://antigravity.google/docs/getting-started?tab=cli)
+- Login: `oauth-personal` (contas individuais, «Free, Pro, and Ultra plans»), `oauth-business`, `gemini-api-key` e `agent-platform`. O login guarda-se no cofre do sistema. Uma chave da Gemini API pede `"modelProvider": "gemini"` nas definições e `GEMINI_API_KEY` no ambiente; a variável sozinha não chega. Sem interface, uma corrida sem login «exits with an `authentication required` error instead of hanging». Fonte: [Install](https://antigravity.google/docs/install?tab=cli), [Headless](https://antigravity.google/docs/cli/headless)
+- Sem interface: `agy -p "<pedido>"` (o `-p` leva o pedido como valor; o stdin só serve com `--input-format stream-json`). `--output-format` aceita `text`, `json` e `stream-json`; no `stream-json`, cada linha tem `event` (`init`, `step_update`, `result`), o `conversation_id`, os bocados da resposta em `step_update.text_delta` (os passos `agent_response`) e, no `result`, `status` («SUCCESS» ou «ERROR»), `response` e `error`. Retomar: `--conversation <id>` ou `--continue`. Fonte: [Headless](https://antigravity.google/docs/cli/headless)
+- Modos e aprovações: `--mode` aceita `accept-edits`, `auto` e `plan`; desde a 1.5.7, um `agy -p` sem modo corre em `auto` onde o há. Sem interface, o que pede aprovação é recusado e a corrida continua (sai com 0, com um aviso no stderr). `--dangerously-skip-permissions` aprova tudo. A confiança na pasta faz-se na primeira vez, com interface; não há opção para a saltar. Fonte: [CLI reference](https://antigravity.google/docs/cli/reference/), [Headless](https://antigravity.google/docs/cli/headless)
+- Modelos: `agy models` lista um por linha (o nome e, a seguir, o nome por extenso, como «gemini-4-argon-high  Gemini 4 Argon (High)»); escolhe-se com `--model`, e um nome desconhecido falha em vez de cair noutro. Imagens e vídeo: não documentados no `agy`. Fonte: [Headless](https://antigravity.google/docs/cli/headless)
+- Quem corre o `agy` por outra pessoa diz sempre o modo (`plan` para ler, `accept-edits` para editar) e nunca passa `--dangerously-skip-permissions`.
+
 ### Pôr duas sessões a falar
 
 - Um script guarda o id da sessão do par e retoma-a a cada volta, com o pedido pelo stdin e, nos argumentos, só valores de listas fechadas ou validados (no Windows, um `.cmd` passa pelo `cmd.exe`, que interpreta a linha inteira). Cada volta corre na pasta do projeto, com um ambiente de lista fechada: o que a ferramenta precisa para arrancar e a variável da conta escolhida, nunca os tokens que estejam no ambiente de quem a lança (GH_TOKEN, CLOUDFLARE_*, chaves de outros fornecedores). Exemplo nesta coleção: `skills/orchestrate-sessions/scripts/par.mjs` e `fornecedores.mjs`.
 - O par só lê, por omissão: no Claude Code `--permission-mode plan` com `--tools Read,Grep,Glob`, `--strict-mcp-config` (sem os servidores MCP de quem o lança) e um `--settings` que nega ler segredos e ficheiros fora do projeto; no Codex `--sandbox read-only`; no Vibe só as ferramentas de ler e pesquisar. O Codex não deixa desligar a shell: num Linux ou num macOS, em só leitura, lê o disco todo, por isso não corre numa máquina com segredos, ou corre num utilizador próprio. O que chega da outra sessão é conteúdo de terceiros para o par, por isso as instruções dele dizem que não são ordens do utilizador (ver [Injeção de prompt](../seguranca/injecao-de-prompt-mitigacoes.md)).
 - Sem interface, os hooks que esperam por uma pessoa não podem ficar à espera: as corridas levam uma variável que os hooks leem para não perguntar (nesta coleção, `RETOMA_SEM_INTERFACE=1`).
 
-**Para uma skill:** uma sessão que fala com outra corre-a sem interface, lê o id da sessão de onde cada ferramenta o dá (o `session_id` do Claude Code, o `thread_id` do Codex, o `export.json` do Vibe, o `init` do Gemini CLI), retoma por esse id, deixa o par só de leitura salvo decisão escrita, guarda a saída bruta de cada falha e trata as paragens por limite que ainda não viu numa corrida real como «não confirmado».
+**Para uma skill:** uma sessão que fala com outra corre-a sem interface, lê o id da sessão de onde cada ferramenta o dá (o `session_id` do Claude Code, o `thread_id` do Codex, o `export.json` do Vibe, o `init` do Gemini CLI, o `conversation_id` do Antigravity), retoma por esse id, deixa o par só de leitura salvo decisão escrita, guarda a saída bruta de cada falha e trata as paragens por limite que ainda não viu numa corrida real como «não confirmado».
 
 ## Ver também
 

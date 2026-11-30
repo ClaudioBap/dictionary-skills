@@ -13,7 +13,8 @@
 //   node par.mjs fechar --trabalho <pasta> --nome <par>
 //
 // Fornecedores (fornecedores.mjs): claude:<haiku|sonnet|opus|fable>, codex:<modelo>, local:<modelo do Ollama com etiqueta>
-// vibe:<alias> e gemini:<modelo> (auto, pro, flash, flash-lite ou o nome completo).
+// vibe:<alias>, gemini:<modelo> (auto, pro, flash, flash-lite ou o nome completo) e antigravity:<modelo> (um nome do
+// `agy models`).
 //
 // Códigos de saída: 0 feito; 1 o par falhou; 2 erro de uso; 3 a subscrição do par está sem quota; 4 acabaram as voltas.
 //
@@ -333,15 +334,6 @@ async function dizer(argv) {
   // As definições do fornecedor, quando as tem (no Claude, o que as ferramentas não podem ler), num ficheiro.
   const definicoes = fornecedor.definicoes ? join(pastaPar, "definicoes.json") : null;
   if (definicoes) writeFileSync(definicoes, JSON.stringify(fornecedor.definicoes, null, 2) + "\n");
-  const args = fornecedor.argumentos({
-    modelo: par.modelo,
-    sessao: par.sessao,
-    soLeitura: !par.pode_escrever,
-    servidor: par.servidor ?? null,
-    pastaVolta,
-    definicoes,
-  });
-  const execucao = prepararExecucao(executavel(fornecedor), args);
   const textoDoPar = pedidoDaVolta(par, volta, texto);
   const ficheiroSkills = join(pastaBase(), "cid", "agente", "skills.mjs");
   const entrega = existsSync(ficheiroSkills) && !par.sessao
@@ -349,10 +341,22 @@ async function dizer(argv) {
       texto: textoDoPar, leFicheiros: par.le_ficheiros, nativas: fornecedor.skillsNativas && par.le_ficheiros,
     })).catch(() => null)
     : null;
+  const pedido = entrega?.texto ?? textoDoPar;
+  // O pedido vai pelo stdin, salvo num fornecedor que só o lê nos argumentos (o Antigravity CLI, `agy -p`).
+  const args = fornecedor.argumentos({
+    modelo: par.modelo,
+    sessao: par.sessao,
+    soLeitura: !par.pode_escrever,
+    servidor: par.servidor ?? null,
+    pastaVolta,
+    definicoes,
+    ...(fornecedor.pedidoNosArgumentos ? { texto: pedido } : {}),
+  });
+  const execucao = prepararExecucao(executavel(fornecedor), args);
   // O prazo de uma volta: 20 minutos, ou o do fornecedor quando o diz (um modelo local sem GPU é mais lento).
   const prazoMs = (fornecedor.prazoMinutos ?? PRAZO_MS / 60_000) * 60_000;
   const r = await correr(execucao, {
-    entrada: entrega?.texto ?? textoDoPar,
+    entrada: fornecedor.pedidoNosArgumentos ? "" : pedido,
     cwd: par.pasta,
     env: {
       ...ambienteDoPar(fornecedor, process.env, par.pasta_conta),

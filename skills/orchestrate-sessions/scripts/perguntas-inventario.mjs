@@ -19,11 +19,12 @@ const FORNECEDORES = {
   ollama: "Ollama",
   vibe: "Mistral Vibe",
   gemini: "Gemini",
+  antigravity: "Antigravity",
   local: "Local",
 };
 // As ferramentas que a pessoa pode ter configurado à parte do Claude e do Codex: quando estão disponíveis, a pergunta
 // diz que estão e pergunta se as quer usar (o Cláudio, 2026-11-30).
-const A_PARTE = ["vibe", "gemini"];
+const A_PARTE = ["vibe", "gemini", "antigravity"];
 const POLITICA = "A política de dados do projeto ainda não permite usar este fornecedor.";
 
 const nomeDoFornecedor = (id) => FORNECEDORES[id] ?? id.charAt(0).toUpperCase() + id.slice(1);

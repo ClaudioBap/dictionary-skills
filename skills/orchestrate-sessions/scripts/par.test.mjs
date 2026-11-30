@@ -30,7 +30,7 @@ const FALSO = join(AQUI, "teste", "claude-falso.mjs");
 const CODEX_FALSO = join(AQUI, "teste", "codex-falso.mjs");
 const VIBE_FALSO = join(AQUI, "teste", "vibe-falso.mjs");
 const claude = FORNECEDORES.claude;
-const { codex, local, vibe, gemini } = FORNECEDORES;
+const { codex, local, vibe, gemini, antigravity } = FORNECEDORES;
 const WINDOWS = process.platform === "win32";
 const criadas = [];
 after(() => {
@@ -544,6 +544,30 @@ test("saída do gemini: junta os bocados do assistente, lê o id do init e diz o
   const r = gemini.lerSaida(mau, 1);
   assert.equal(r.sessao, "abc12345-0002");
   assert.match(r.erro, /Permission denied/);
+});
+
+test("argumentos do antigravity: o pedido no -p, o modo sempre dito, a conversa retomada e nunca saltar permissões", () => {
+  assert.equal(antigravity.pedidoNosArgumentos, true);
+  const primeira = antigravity.argumentos({ modelo: "gemini-4-argon-high", texto: "Revê o diff." });
+  assert.deepEqual(primeira, ["-p", "Revê o diff.", "--output-format", "stream-json", "--mode", "plan", "--model", "gemini-4-argon-high"]);
+  const seguinte = antigravity.argumentos({ modelo: "x", sessao: "c3b66b04-872b", soLeitura: false, texto: "E agora?" });
+  assert.deepEqual(seguinte.slice(-4), ["--mode", "accept-edits", "--conversation", "c3b66b04-872b"]);
+  for (const a of [primeira, seguinte]) assert.ok(!a.includes("--dangerously-skip-permissions") && !a.includes("auto"));
+  assert.throws(() => antigravity.argumentos({ modelo: "x" }), /falta o pedido/);
+});
+
+test("saída do antigravity: a resposta e o id do result, e o erro quando o status não é SUCCESS", () => {
+  const linha = (o) => JSON.stringify(o);
+  const bom = [
+    linha({ event: "init", conversation_id: "c3b66b04-872b", init: { cwd: "/p" } }),
+    linha({ event: "step_update", step_update: { conversation_id: "c3b66b04-872b", step_type: "agent_response", text_delta: "Está " } }),
+    linha({ event: "result", result: { conversation_id: "c3b66b04-872b", status: "SUCCESS", response: "Está aprovado.\n" } }),
+  ].join("\n");
+  assert.deepEqual(antigravity.lerSaida(bom, 0), { texto: "Está aprovado.", sessao: "c3b66b04-872b", limite: null, erro: null });
+  const mau = linha({ event: "result", result: { conversation_id: "c3b66b04-0002", status: "ERROR", error: "authentication required" } });
+  const r = antigravity.lerSaida(mau, 1);
+  assert.equal(r.sessao, "c3b66b04-0002");
+  assert.match(r.erro, /authentication required/);
 });
 
 test("ambiente do par: lista fechada, com as variáveis do próprio fornecedor e nenhum token de fora", () => {
