@@ -1,0 +1,2646 @@
+{
+  "gerado_em": "2026-12-01T06:01:36.122Z",
+  "itens": [
+    {
+      "id": "2026-12-01-aws-amazon-com-blogs-aws-aws-builds-new-7839e80e",
+      "o_que_muda": "A AWS resume as novidades de 2026 para programadores: IAM role manager ativo por omissão, limites de gasto por projeto a partir de 20 USD/mês e contas novas com uma só região por omissão.",
+      "porque_importa": "A entrada AWS recomenda roles IAM de menor privilégio e regiões europeias; estes valores por omissão afetam a configuração de contas novas e o controlo de custos.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-sonnet-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-79450821",
+      "o_que_muda": "O AWS Transform passa a suportar os volumes EBS Adaptive (gp3a e io2a), que cobram pelo armazenamento usado e não pelo tamanho provisionado. Na migração a partir de armazenamento thin provisioned local, mostra a poupança esperada antes de migrar e recomenda por volume, para aprovação.",
+      "porque_importa": "Interessa a quem migra servidores para a AWS: paga-se pelos dados escritos, não pelo espaço reservado. Disponível em Regiões comerciais e GovCloud.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-9f843f8b",
+      "o_que_muda": "Os volumes EBS passam a suportar TRIM em todos os tipos: os blocos apagados deixam de entrar nos snapshots novos, o que reduz o custo de snapshots. Vem ativo por omissão nos Adaptive Volumes e desligado nos restantes. Em volumes existentes, a alteração só vale após desanexar e reanexar.",
+      "porque_importa": "Interessa sobretudo a quem tem bases de dados ou aplicações que apagam dados com frequência e fazem snapshots. A poupança depende dessa frequência, e os snapshots já existentes não mudam.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-01d0d2e9",
+      "o_que_muda": "O AWS Amplify volta com alojamento, base de dados PostgreSQL, autenticação e Data API gerada automaticamente, num só serviço e com plano mensal sem taxa por utilizador. Leva o código a um URL ativo em menos de um minuto, com SSR para Next.js, SvelteKit e Astro. As apps Amplify existentes continuam sem alterações.",
+      "porque_importa": "Liga-se a agentes de código (Kiro, Claude Code, Codex, Cursor): o agente publica o frontend e acrescenta base de dados e login sem outro fornecedor. Disponível em 9 Regiões, incluindo Irlanda, Londres e Estocolmo.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "ia/claude-code-e-claude-agent-sdk",
+          "titulo": "Claude Code e Claude Agent SDK"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-724d01f2",
+      "o_que_muda": "O AWS Elastic Disaster Recovery (DRS) passa a suportar volumes EBS multi-AZ, que replicam cada escrita de forma síncrona em duas Zonas de Disponibilidade. Após um failover, o DRS continua a replicar o mesmo servidor a partir do standby, sem reinstalar nem voltar a registar o servidor.",
+      "porque_importa": "Para cargas críticas: combina resiliência entre zonas (EBS) com recuperação de desastre entre Regiões (DRS), sem lacunas de proteção, segundo o texto. Disponível em todas as Regiões comerciais onde ambos existem.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-c53f9bf2",
+      "o_que_muda": "Os volumes EBS passam a poder ser multi-AZ: os dados são escritos de forma síncrona em duas Zonas de Disponibilidade da mesma Região, com uma AZ de standby escolhida pelo utilizador. O failover faz-se com uma chamada de API. Indica RPO zero e durabilidade de 99,99999999% no io2 e 99,9999% no gp3.",
+      "porque_importa": "Quem precisa de dados sempre disponíveis entre zonas deixa de ter de construir e gerir replicação própria. Mantêm-se as APIs EBS conhecidas. Disponível na maioria das Regiões.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-661345db",
+      "o_que_muda": "A AWS anuncia os volumes EBS Adaptive: gp3a (até 50% mais barato que gp3 acima de 250 GB) e io2a (até 25% mais barato que io2), que cobram pelos dados armazenados e não pelo tamanho provisionado. O desempenho é pago à parte; o gp3a não inclui IOPS nem débito de base.",
+      "porque_importa": "Para quem dimensiona volumes com folga: não se paga espaço vazio, e pode-se migrar sem redimensionar. O texto recomenda gp3a com mais de 250 GB por usar, e gp3 para volumes menores, como discos de arranque.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-bring-your-own-back-9d3dae2b",
+      "o_que_muda": "O Vercel Board SDK e o comando vercel board passam a ligar-se a um backend próprio, com a mesma API do board da equipa. Postgres é o primeiro backend incluído, montado numa rota de API com postgres(), com blob store e filas de temporizadores opcionais. Requer @vercel/board 0.57.0 ou superior.",
+      "porque_importa": "Não encontro nenhuma entrada candidata ligada a boards ou a este backend, por isso não proponho nenhuma.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-12-01-blog-cloudflare-com-pq-is-still-safe-9a2e01b9",
+      "o_que_muda": "A Cloudflare responde a artigos de criptografia baseada em reticulados publicados pela Anthropic a 30 de novembro. Diz que o trabalho é teórico, que não afeta os criptossistemas implementados e que o ML-KEM e o ML-DSA continuam seguros. Indica que 73% do tráfego humano para a Cloudflare já é cifrado com pós-quântica.",
+      "porque_importa": "Para quem gere HTTPS e certificados: a migração pós-quântica da Cloudflare começou em 2019 e está ativa para todos os sites e APIs desde 2022, segundo o texto.",
+      "entradas": [
+        {
+          "id": "publicacao/certificados-tls",
+          "titulo": "Certificados TLS e HTTPS"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-rfc-editor-org-info-rfc10102-d7385bcc",
+      "o_que_muda": "O RFC 10102 (BCP 250, novembro de 2026) recomenda não transmitir estados de validação RPKI em atributos BGP, como comunidades, em sessões EBGP. Cada mudança provocaria UPDATEs desnecessários na Internet global, por exemplo ao emitir ou revogar ROAs.",
+      "porque_importa": "Não encontro ligação clara com as entradas candidatas, que tratam de acesso e interface. A notícia é de encaminhamento BGP, pelo que não proponho entradas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-nodejs-org-en-blog-release-v26-14-0-f1f693c6",
+      "o_que_muda": "Node.js 26.14.0 (LTS) traz, entre outras, child_process com subprocess.timedOut, fs.mkstemp(), zlib.crc32c, AbortSignal mais rápido e test_runner com mockReturnValue e helpers de promessas. O excerto é sobretudo uma lista de commits, sem descrição detalhada.",
+      "porque_importa": "Interessa a quem usa Node em produção ou nos testes: é uma versão LTS e o test_runner ganha mocks novos. Liga-se à gestão de versões, aos testes e ao AbortSignal nos timeouts.",
+      "entradas": [
+        {
+          "id": "node/versoes-e-runtime",
+          "titulo": "Versões e runtime"
+        },
+        {
+          "id": "node/testes",
+          "titulo": "Testes"
+        },
+        {
+          "id": "javascript/programacao-assincrona",
+          "titulo": "Programação assíncrona"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-nodejs-org-en-blog-release-v24-23-0-d1a47bba",
+      "o_que_muda": "Node.js 24.23.0 (LTS) acrescenta Buffer.stringLength() e isLatin1, isValidHeaderName() e isValidHeaderValue() no http, histogram.diff() e snapshot() em perf_hooks, e --test-coverage-include-all no test_runner. process.ref/unref saem do estado experimental.",
+      "porque_importa": "Liga-se à versão LTS do runtime e à cobertura de testes, que ganha uma opção nova. Não há mudança de comportamento descrita no excerto para além destas adições.",
+      "entradas": [
+        {
+          "id": "node/versoes-e-runtime",
+          "titulo": "Versões e runtime"
+        },
+        {
+          "id": "node/testes",
+          "titulo": "Testes"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-rfc-editor-org-info-rfc10076-c6afd770",
+      "o_que_muda": "O RFC 10076 (Proposed Standard, novembro de 2026) atualiza a seleção de endereços IPv6 da RFC 6724. Dá preferência às comunicações entre prefixos ULA conhecidos localmente (dentro de fd00::/8), antes de IPv4-IPv4 e GUA-GUA, e reduz a precedência dos endereços 6to4.",
+      "porque_importa": "Não encontro ligação clara com as entradas candidatas. A notícia trata de política de endereços IPv6 em redes locais, tema que a base não cobre.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-stream-a-vercel-san-58b7cdca",
+      "o_que_muda": "O screen-relay, ferramenta open source da Vercel Labs, transmite em direto o ambiente de trabalho de um Vercel Sandbox para o navegador, com controlo por rato e teclado. Quem tiver a ligação do visualizador, com token de acesso, pode ver e controlar o ambiente, por isso deve ser mantida privada.",
+      "porque_importa": "Liga-se ao acesso remoto: aqui o acesso é um link com token, e não um serviço que valida identidade e regista sessões. Vale a pena comparar com as entradas de acesso sem portas abertas e de RDP protegido.",
+      "entradas": [
+        {
+          "id": "acesso-remoto/acesso-por-identidade-sem-portas-abertas",
+          "titulo": "Acesso por identidade, sem portas abertas"
+        },
+        {
+          "id": "acesso-remoto/rdp-protegido",
+          "titulo": "RDP protegido"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-changelog-2026-11-30-depreca-929253f8",
+      "o_que_muda": "A partir de 1 de fevereiro de 2027, o GitHub rejeita pedidos de autorização OAuth cujo redirect URI contenha um fragmento (#). Apps OAuth e GitHub Apps com esse tipo de callback ficam afetadas. Até lá há um aviso nas definições. Não se aplica ao GitHub Enterprise Server.",
+      "porque_importa": "Não encontro entrada candidata sobre OAuth ou callbacks, por isso não proponho nenhuma. Quem tem apps com # no callback deve remover o fragmento antes de fevereiro de 2027, segundo o texto.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-anthropics-claude-code-releas-2880cb2c",
+      "o_que_muda": "A versão 2.1.333 do Claude Code acrescenta suporte a REVIEW.md no /code-review, a possibilidade de parar um agente de um fluxo sem parar os outros, e novidades para mods e plugins, como $.prompt.submit, $.http.stream, um separador Built-in no /plugin e session.end.",
+      "porque_importa": "Interessa a quem usa o Claude Code e o Agent SDK: a revisão local passa a seguir o REVIEW.md da branch principal, e as extensões ganham novas capacidades.",
+      "entradas": [
+        {
+          "id": "ia/claude-code-e-claude-agent-sdk",
+          "titulo": "Claude Code e Claude Agent SDK"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-azure-microsoft-com-updates-id-582185-e75b0441",
+      "o_que_muda": "Em pré-visualização pública, a PITR Immutability no Azure Database for PostgreSQL impede que os backups de recuperação point-in-time sejam apagados ou alterados durante o período de retenção configurado.",
+      "porque_importa": "Reforça a proteção dos backups de PostgreSQL: continuam disponíveis quando for preciso restaurar. Está em pré-visualização, para uso não produtivo.",
+      "entradas": [
+        {
+          "id": "infraestrutura/base-de-dados-relacional-postgresql",
+          "titulo": "Base de dados relacional (PostgreSQL)"
+        },
+        {
+          "id": "nuvem/microsoft-azure-e-entra-id",
+          "titulo": "Microsoft Azure e Entra ID"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-huggingface-state-of-983b8199",
+      "o_que_muda": "O State of Open Source on Hugging Face (outono de 2026) indica que os modelos abertos estão cerca de 2 a 5 meses atrás da fronteira proprietária, a cerca de um décimo do custo. A maioria dos modelos abertos mais gostados vem de laboratórios chineses (Qwen, Kimi, DeepSeek).",
+      "porque_importa": "Para quem escolhe modelos: traz sinais de custo e desempenho dos modelos abertos. O excerto não define o que é open source; liga-se por isso à definição OSI, que exige mais do que pesos abertos.",
+      "entradas": [
+        {
+          "id": "ia/modelos-abertos/definicao-osi-de-ia-open-source",
+          "titulo": "Definição OSI de IA open source"
+        },
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-rfc-editor-org-info-rfc10086-ceb66201",
+      "o_que_muda": "O RFC 10086 (experimental, novembro de 2026) define um mecanismo para subscrições adaptativas de notificações YANG. O publicador ajusta o intervalo de atualização periódica conforme condições pré-configuradas: mais frequência quando os critérios se verificam e menos no resto do tempo.",
+      "porque_importa": "Não encontro ligação clara com as entradas candidatas. A notícia trata de telemetria de rede (YANG-Push), tema que a base não cobre.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-vercel-connect-adds-0202dfa7",
+      "o_que_muda": "O Vercel Connect ganha um conector AWS gerido: apps e agentes na Vercel chamam serviços como Amazon Bedrock, S3, DynamoDB e Aurora com credenciais STS temporárias, trocando a identidade OIDC, sem chave de acesso guardada. Até 100 funções IAM por conector.",
+      "porque_importa": "Liga-se à AWS e a agentes: as permissões definem-se por app ou agente através de funções IAM, em vez de chaves a rodar. Interessa a quem chama o Bedrock ou outros serviços AWS a partir da Vercel.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "ia/agentes-as-quatro-formas-de-construir",
+          "titulo": "Agentes: as quatro formas de construir"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cisa-gov-news-events-alerts-2026-11-30-d-4526437b",
+      "o_que_muda": "A CISA avisa que atores de ameaça usam frameworks ofensivos agênticos (AOF), como ARTEX, Cairn, PentAGI, HexStrike e Cyber Strike AI, para acelerar e escalar intrusões. Os AOF não mudam as táticas nem as vulnerabilidades visadas, mas aumentam a velocidade e a escala. Recomenda reduzir a exposição, aplicar patches, usar MFA resistente a phishing, mínimo privilégio, segmentação, logs centralizados e",
+      "porque_importa": "Reforça medidas que a base já cobre: autenticação forte e MFA, RDP protegido, rate limit e WAF, e trilhos de auditoria. Nenhuma entrada trata dos AOF em si.",
+      "entradas": [
+        {
+          "id": "seguranca/autenticacao-forte",
+          "titulo": "Autenticação forte, sem passwords fracas"
+        },
+        {
+          "id": "seguranca/mfa-imposto-pelo-fornecedor-de-identidade",
+          "titulo": "MFA imposto pelo fornecedor de identidade, não pela aplicação"
+        },
+        {
+          "id": "acesso-remoto/rdp-protegido",
+          "titulo": "RDP protegido"
+        },
+        {
+          "id": "seguranca/rate-limit-e-waf",
+          "titulo": "Rate limit e WAF"
+        },
+        {
+          "id": "seguranca/auditoria-append-only",
+          "titulo": "Auditoria append-only e à prova de adulteração"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-azure-microsoft-com-updates-id-582195-535decdc",
+      "o_que_muda": "O Azure SQL Database Hyperscale passa a suportar até quatro geo-réplicas, em disponibilidade geral (GA). Destina-se a recuperação de desastre, escalamento regional e cenários de migração.",
+      "porque_importa": "A base não tem entrada sobre o Azure SQL Database. A entrada mais próxima, sobre Azure e Entra ID, é geral demais para ser ligada a este anúncio.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-rfc-editor-org-info-rfc10068-3a2765c5",
+      "o_que_muda": "A RFC 10068, de norma proposta (Standards Track) do IETF, estende o PCEP para políticas SR de estilo circuito (Circuit-Style SR Policies). Permite controlar a modificação de caminhos e pedir um caminho estrito salto a salto.",
+      "porque_importa": "A base não tem entradas sobre PCEP, segment routing ou redes. As candidatas apresentadas tratam de outros temas, por isso não há ligação direta.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-vercel-sandbox-adds-6872c1c5",
+      "o_que_muda": "O Vercel Sandbox passa a enviar webhooks quando uma sessão fica pronta (sandbox.session.started), quando está a 1 minuto do timeout (sandbox.session.expiring) e quando para (sandbox.session.stopped), com o motivo e a duração, o tempo de CPU e a transferência de rede. Os eventos podem chegar repetidos.",
+      "porque_importa": "Quem usa webhooks para ligar sistemas deve tratar os eventos pelo ID da sessão, porque podem ser entregues mais de uma vez. A entrada sobre webhooks do n8n mostra o mesmo padrão de integração.",
+      "entradas": [
+        {
+          "id": "n8n/api-webhooks-e-workflows",
+          "titulo": "API, webhooks e workflows no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-changelog-2026-11-30-claude-e16fa188",
+      "o_que_muda": "Desde 30 de novembro de 2026, o Claude Opus 4.8 (fast) está descontinuado em todas as experiências do GitHub Copilot, após a decisão da Anthropic de terminar o acesso ao modelo. O modelo sugerido é o Claude Opus mais recente, ativado por defeito para Copilot Enterprise e Business, salvo desativação por um administrador.",
+      "porque_importa": "Quem tiver fluxos ou integrações que usem este modelo pelo Copilot tem de os atualizar. A base não tem entrada sobre o Copilot.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cisa-gov-news-events-alerts-2026-11-30-c-f6a1ba1e",
+      "o_que_muda": "A CISA acrescentou ao catálogo KEV duas vulnerabilidades com exploração ativa: CVE-2026-61500 (Rejetto HTTP File Server, gerador pseudoaleatório fraco) e CVE-2026-125160 (TYPO3 CMS, divulgação de informação). A BOD 26-04 é obrigatória para agências federais dos EUA; a CISA encoraja todas as organizações a priorizar o catálogo.",
+      "porque_importa": "Reforça a gestão de vulnerabilidades baseada em risco. A base não tem entrada sobre estas vulnerabilidades nem sobre TYPO3 ou HFS.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-azure-microsoft-com-updates-id-582247-68f53ae2",
+      "o_que_muda": "O Azure Storage passa a suportar IPv6 em pré-visualização pública, em todas as regiões públicas. Podem publicar-se endpoints IPv6 dedicados para as contas de armazenamento, para que aplicações e dispositivos com IPv6 se liguem sem gateways de tradução ou proxies.",
+      "porque_importa": "A base não tem entradas sobre o Azure Storage nem sobre IPv6. A entrada geral de Azure e Entra ID não cobre este tema.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-azure-microsoft-com-updates-id-582067-d1d97c8a",
+      "o_que_muda": "Passa a estar em disponibilidade geral (GA) a validação de upgrades de versão maior do Azure Database for MySQL, de 8.0 para 8.4. As verificações correm antes do upgrade e apontam o que o 8.4 já não suporta, como parâmetros removidos ou alterados e o plugin mysql_native_password.",
+      "porque_importa": "Evita falhas a meio de um upgrade. A base não tem entradas sobre MySQL nem sobre upgrades de bases de dados.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-blog-google-innovation-and-ai-technology-e443a1f8",
+      "o_que_muda": "O Google Antigravity ganha as funcionalidades Orchestrator, /swarm e Remote Agents. Coordenam modelos Gemini 4 para planear, executar e testar tarefas de programação em vários repositórios. Os Remote Agents correm em máquinas virtuais na nuvem. O Plugin Marketplace liga os agentes a mais de 50 ferramentas e servidores MCP.",
+      "porque_importa": "Mostra agentes de código que trabalham em tarefas longas, com ferramentas e MCP. Liga-se às entradas sobre agentes de código sem interface, que já incluem o Antigravity, e sobre MCP.",
+      "entradas": [
+        {
+          "id": "ia/agentes/agentes-de-codigo-sem-interface",
+          "titulo": "Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI, Antigravity)"
+        },
+        {
+          "id": "ia/mcp-model-context-protocol",
+          "titulo": "MCP (Model Context Protocol)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-rfc-editor-org-info-rfc10084-4ebba8af",
+      "o_que_muda": "A RFC 10084, informativa, introduz a pontuação Quality of Outcome (QoO). Exprime as condições medidas da rede como percentagem entre dois limiares específicos de cada aplicação: 0% para desempenho inaceitável e 100% para ótimo. Cobre latência, perda de pacotes e débito.",
+      "porque_importa": "A base não tem entradas sobre medição de qualidade de rede. As candidatas tratam de outros temas, por isso não há ligação direta.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-step-5-now-availabl-c6a02f37",
+      "o_que_muda": "O Step 5, da StepFun, está disponível no AI Gateway da Vercel como stepfun/step-5. Foi pensado para trabalho agêntico (código, investigação, relatórios longos, aplicações interativas). Aceita vídeo além de texto e imagens, com janela de contexto de 1 M de tokens, e completa tarefas com menos tokens que o Step 5 Preview.",
+      "porque_importa": "Acrescenta um modelo a um gateway que pode ser usado com agentes de código. A base não tem entradas sobre o AI Gateway nem sobre a StepFun.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-changelog-2026-11-30-github-c6ee53fd",
+      "o_que_muda": "Foram corrigidos erros que impediam as definições de Code Quality ao nível da organização de se aplicarem de forma consistente. Podia continuar a correr e a gerar custos após desativação, ou não correr onde estava ativada. Correções de 24 e 29 de setembro de 2026 alinharam os repositórios com as definições dos administradores, o que pode aumentar encargos.",
+      "porque_importa": "Quem usa o GitHub deve rever as definições e a faturação. A base não tem entradas sobre Code Quality nem sobre faturação do GitHub.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-changelog-2026-11-30-automat-b4263e56",
+      "o_que_muda": "O GitHub Copilot para JetBrains ganha automação em pré-visualização (tarefas agendadas), modelos do Microsoft Foundry e do Azure OpenAI no agente, e o servidor MCP integrado passa a GA nos IDE 2026.1 e posteriores. Deixa de suportar o IDE 2025.2.",
+      "porque_importa": "Mostra como o MCP se integra nos IDE. Liga-se à entrada sobre MCP.",
+      "entradas": [
+        {
+          "id": "ia/mcp-model-context-protocol",
+          "titulo": "MCP (Model Context Protocol)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-1ecdb1a9",
+      "o_que_muda": "O AWS Interconnect - last mile fica em disponibilidade geral com a AT&T. Liga um datacenter, escritório ou colocation à AWS pela rede da AT&T, sem cross-connects nem configuração de routers. Tem SLA de 99,99% até à porta do Direct Connect, MACsec por defeito e débito de 1 a 100 Gbps. Disponível na Northern Virginia; San Jose até ao fim de dezembro de 2026.",
+      "porque_importa": "Dá uma opção de ligação privada à AWS a quem usa a nuvem da Amazon. Liga-se à entrada geral sobre a AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-openai-com-index-people-must-remain-in-c-b4d483d9",
+      "o_que_muda": "A OpenAI propõe dois princípios para normas comuns de segurança da superinteligência: limites evolutivos à inteligência da superinteligência face às pessoas, e a exigência de provar salvaguardas suficientes antes de passar cada limiar de capacidade. Sugere a perplexidade como base, com critérios de monitorabilidade. É uma proposta, não uma regra.",
+      "porque_importa": "Não há ligação direta às entradas da base. A entrada sobre obrigações do AI Act é apenas temática, porque esta proposta não é legislação.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-centralized-firewal-008148da",
+      "o_que_muda": "A gestão centralizada da firewall da Vercel está em beta pública para clientes Enterprise. Regras partilhadas aplicam-se a todos os projetos de uma equipa, antes ou depois das regras do projeto, com listas, condições partilhadas e rulesets geridos, como o OWASP Core Ruleset. Gere-se pelo dashboard ou pela CLI com --team-level.",
+      "porque_importa": "Permite aplicar a mesma política de WAF e rate limit a todos os projetos. Liga-se às entradas sobre WAF, rate limit e OWASP.",
+      "entradas": [
+        {
+          "id": "publicacao/waf-e-protecao-ddos",
+          "titulo": "WAF e proteção DDoS"
+        },
+        {
+          "id": "seguranca/rate-limit-e-waf",
+          "titulo": "Rate limit e WAF"
+        },
+        {
+          "id": "seguranca/owasp-como-referencial",
+          "titulo": "OWASP como referencial"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-opensource-org-blog-ato-2026-the-latest-0ba29c1a",
+      "o_que_muda": "Não é uma mudança de regra: é o resumo de uma sessão da OSI, em outubro, no All Things Open, sobre política pública e open source nos EUA e na UE. Os temas são compras públicas, sustentabilidade, licenças e cibersegurança, além de abertura na IA e verificação de idade.",
+      "porque_importa": "Dá contexto sobre a abertura na IA, em linha com a definição da OSI de IA open source. A entrada sobre essa definição é relacionada, mas o texto não a menciona.",
+      "entradas": [
+        {
+          "id": "ia/modelos-abertos/definicao-osi-de-ia-open-source",
+          "titulo": "Definição OSI de IA open source"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-changelog-2026-11-30-npm-bat-9b5bf6f7",
+      "o_que_muda": "Os Staged Publishing Plans do npm permitem agrupar até uma versão por pacote num lote aprovado com um único 2FA. Antes, cada versão pedia um 2FA próprio. A aprovação fica ligada ao conjunto exato de pacotes e versões mostrado. Prepara o uso de publicação escalonada como alternativa obrigatória para tokens com bypass de 2FA em monorepos.",
+      "porque_importa": "Reduz o atrito em monorepos e evita publicações a meio, sem perder a aprovação humana. Liga-se à entrada sobre CI como portão do deploy.",
+      "entradas": [
+        {
+          "id": "seguranca/ci-como-portao-do-deploy",
+          "titulo": "CI como portão do deploy"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-azure-microsoft-com-updates-id-582307-7b2a8069",
+      "o_que_muda": "A Microsoft anuncia o Azure File Sync nas regiões Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East e Mexico Central. Permite estratificar dados de servidores Windows locais para o Azure Files, para cenários híbridos e migração simplificada.",
+      "porque_importa": "A base não tem entradas sobre o Azure File Sync nem sobre o Azure Files. A entrada geral de Azure não cobre este anúncio.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-openai-com-business-customer-stories-sma-321bd598",
+      "o_que_muda": "Não é uma mudança de produto: é uma história de cliente. O fundador da Smart Biz iT usa um dot do ChatGPT para coordenar tarefas, follow-ups e o desenvolvimento do SecuriNav. Segundo o texto, o dot detetou antes do lançamento um erro no fluxo de pagamento de novos clientes.",
+      "porque_importa": "Ilustra um agente de coordenação de trabalho, mas o texto não descreve funcionalidades técnicas. Não há entrada da base que trate deste caso de uso.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-openai-com-business-customer-stories-net-f784b6e7",
+      "o_que_muda": "A Netomi apresenta o ADX Studio, que usa modelos da OpenAI para ajustar o site ou a app de uma marca a cada cliente enquanto este navega, com base em sinais como histórico de compras, tempo de permanência e disponibilidade de produtos.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento. É um caso de cliente da API da OpenAI, sem orientação técnica aplicável às entradas existentes.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-astral-sh-blog-wheel-variants-for-mainta-ebfaf3a4",
+      "o_que_muda": "As PEP 817, 825 e 850 propõem estender o formato wheel do Python com «wheel variants»: vários builds da mesma versão, e o instalador escolhe o compatível com propriedades como a arquitetura de GPU ou as extensões SIMD da CPU, algo que o nome do ficheiro não indica hoje.",
+      "porque_importa": "Interessa a quem publica ou instala pacotes Python com código nativo ou bibliotecas de IA como o torch, onde escolher o build certo é fonte frequente de erros. Liga-se à entrada sobre Rust em Python, que se compila e publica como wheels.",
+      "entradas": [
+        {
+          "id": "rust/ia-rust-a-acelerar-python",
+          "titulo": "Rust por baixo de Python (PyO3 e maturin)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-vercel-ci-now-suppo-78b04e77",
+      "o_que_muda": "O Vercel CI passa a suportar repositórios públicos no GitHub, com a mesma configuração dos privados. A cada push corre as tarefas marcadas com ci no turbo.json que foram afetadas e não estão em cache, reutilizando resultados guardados.",
+      "porque_importa": "Para quem tem projetos públicos na Vercel, deixa de haver diferença de configuração. Não há entrada da base sobre CI da Vercel ou integração contínua em repositórios públicos.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-developers-cloudflare-com-changelog-post-16ae97a3",
+      "o_que_muda": "O BYOIP da Cloudflare passa a aceitar o próprio ASN: os prefixos podem ter o ASN do cliente como origem, em vez do AS13335, mantendo a identidade de routing. A verificação faz-se publicando um token no registo aut-num; os ASN LACNIC pedem contacto com a conta.",
+      "porque_importa": "Interessa a quem usa IPs próprios com a Cloudflare e quer manter a sua identidade de routing. Não há entrada da base sobre BYOIP ou endereçamento IP.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-ai-and-ml-github-copilot-mor-8f624660",
+      "o_que_muda": "O GitHub reconstruiu os níveis Lite e Balanced do Copilot code review e lançou o nível Max para os PR de maior risco. A ideia é combinar vários revisores independentes com modelos complementares, que segundo o texto superam, ao mesmo preço, um revisor único mais forte.",
+      "porque_importa": "Para equipas que usam revisão automática de código, a escolha de nível passa a ser um compromisso entre bugs encontrados, falsos alarmes, latência e custo. Não há entrada da base sobre revisão de código por IA.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cloud-google-com-blog-products-container-49b6d772",
+      "o_que_muda": "Para Ray no GKE, a Ray Dashboard passa a mostrar eventos do Kubernetes (agendamento, despejos, OOM kills), encaminha falhas de nós e de GPU para os clusters afetados, permite perfis JAX em TPUs e tem logs estruturados por job_id, actor_id e task_id no Cloud Logging.",
+      "porque_importa": "Ajuda a saber se uma falha de um job Ray vem do código ou da infraestrutura, sem alternar entre várias ferramentas. Liga-se de forma indireta à entrada sobre Kubernetes, que apresenta Pods e Deployments.",
+      "entradas": [
+        {
+          "id": "docker/kubernetes-conceitos",
+          "titulo": "Kubernetes: conceitos"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cloud-google-com-blog-products-networkin-d950061f",
+      "o_que_muda": "A governação de agentes da Gemini chega ao GKE: cada agente etiquetado recebe identidade e é registado automaticamente, e as políticas podem referir agentes, servidores MCP e ferramentas pelo nome, não por IP. Ingress e egress estão em pré-visualização; o acesso dentro do cluster em pré-visualização limitada.",
+      "porque_importa": "Para quem corre agentes e servidores MCP em Kubernetes, uma regra por IP não distingue uma chamada inofensiva de uma destrutiva. Liga-se ao MCP, aos frameworks de agentes e ao Kubernetes.",
+      "entradas": [
+        {
+          "id": "ia/mcp-model-context-protocol",
+          "titulo": "MCP (Model Context Protocol)"
+        },
+        {
+          "id": "ia/agentes/frameworks-de-agentes",
+          "titulo": "Frameworks de agentes (OpenAI Agents SDK, Google ADK, LangGraph)"
+        },
+        {
+          "id": "docker/kubernetes-conceitos",
+          "titulo": "Kubernetes: conceitos"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cloud-google-com-blog-topics-ai-infrastr-59a89d8f",
+      "o_que_muda": "Resumo de novembro: novos TPU 8tx e 8i Max; a biblioteca open source TPU Sync; Cloud Pathways e GKE dynamic slicing para TPUs em disponibilidade geral; Agent Substrate 1.0 no GKE, com sessões de agente restauradas em menos de 500 ms; e GKE Workspaces para JupyterLab ou VS Code em GPUs e TPUs.",
+      "porque_importa": "Para quem treina ou serve modelos, mostra as novas opções de hardware e de orquestração. Liga-se ao Kubernetes e à estimativa de memória e hardware para modelos próprios.",
+      "entradas": [
+        {
+          "id": "docker/kubernetes-conceitos",
+          "titulo": "Kubernetes: conceitos"
+        },
+        {
+          "id": "ia/modelos-proprios/memoria-e-hardware",
+          "titulo": "Memória e hardware"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-langfuse-langfuse-releases-ta-433854da",
+      "o_que_muda": "Langfuse v4.90.0 (30 nov) acrescenta uma vista de unidades faturáveis nos dashboards e na Metrics API v2, um indicador de orçamento de gasto no AI Gateway, autenticação AWS IAM para ligações Bedrock e guardrails, e Topics em beta com transcrição para utilizadores com topics:read.",
+      "porque_importa": "Para quem usa o Langfuse, custo, orçamento e métricas por modelo ficam mais visíveis. Liga-se às entradas sobre observabilidade de LLM e otimização de custo da IA.",
+      "entradas": [
+        {
+          "id": "ia/operacao/observabilidade-de-llm",
+          "titulo": "Observabilidade de aplicações com LLM"
+        },
+        {
+          "id": "ia/otimizacao-de-custo-da-ia",
+          "titulo": "Otimização de custo da IA"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-community-fabric-microsoft-com-t5-fabric-4ab3c0d7",
+      "o_que_muda": "Os Business Events do Eventstream no Microsoft Fabric estão em disponibilidade geral. Permitem publicar e consumir eventos de negócio, que dão significado a dados em fluxo (estação cheia, stock a repor, aprovação necessária), para análise, monitorização e respostas automáticas.",
+      "porque_importa": "Liga-se diretamente às entradas sobre o Microsoft Fabric e sobre big data e lakehouse com Kafka, que descrevem o lago e os fluxos de dados.",
+      "entradas": [
+        {
+          "id": "base-de-dados/microsoft-fabric",
+          "titulo": "Microsoft Fabric (OneLake, Lakehouse, Warehouse, capacidade e segurança)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-n8n-io-n8n-releases-tag-n8n-4-13a19319",
+      "o_que_muda": "A versão n8n@2.50.5, marcada como pré-lançamento, corrige a política de redação de workflows importados, elevando-a ao mínimo da instância, e passa a ativar por defeito as sugestões de workflows e o self-healing.",
+      "porque_importa": "Quem usa n8n verá estas funções ativas por defeito após atualizar, e convém saber que é pré-lançamento. Liga-se às entradas sobre alojamento e atualização e sobre licença e canais de versões.",
+      "entradas": [
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-allenai-olmicro-b137fdfe",
+      "o_que_muda": "A Ai2 lançou o Olmicro, cinco modelos base totalmente abertos entre 275 milhões e 2,7 mil milhões de parâmetros, com arquitetura híbrida e contexto até 64K tokens. Publicam-se os modelos, checkpoints intermédios, dados e código de treino e de avaliação. É a primeira de quatro versões da série Beyond the Model.",
+      "porque_importa": "Para quem quer estudar ou adaptar modelos com poucos recursos. Liga-se à entrada sobre construir um LLM do zero, à de memória e hardware e à definição OSI de IA open source, que exige informação sobre dados e código de treino.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/construir-um-llm-do-zero",
+          "titulo": "Construir um LLM do zero"
+        },
+        {
+          "id": "ia/modelos-proprios/memoria-e-hardware",
+          "titulo": "Memória e hardware"
+        },
+        {
+          "id": "ia/modelos-abertos/definicao-osi-de-ia-open-source",
+          "titulo": "Definição OSI de IA open source"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-vercel-com-changelog-agents-can-now-inve-0db510c5",
+      "o_que_muda": "O Vercel CLI permite a agentes inspecionar a configuração e o tráfego da Firewall, ver alertas e atividade de bots, e configurar regras geridas (OWASP Core Ruleset, Bot Protection, AI Bots). As alterações ficam em rascunho e só ativam após vercel firewall publish. No Pro, o OWASP exige projeto Priority.",
+      "porque_importa": "Quem protege projetos com a Firewall da Vercel pode agora pedir a um agente a análise e a configuração. Liga-se à entrada sobre WAF e proteção DDoS e à de agent skills, que é como a skill da Firewall é instalada.",
+      "entradas": [
+        {
+          "id": "publicacao/waf-e-protecao-ddos",
+          "titulo": "WAF e proteção DDoS"
+        },
+        {
+          "id": "ia/agent-skills",
+          "titulo": "Agent skills"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-blog-security-vulnerability-resea-b044a587",
+      "o_que_muda": "Relatório até agosto de 2026: os investigadores enviaram 85.520 relatórios privados de vulnerabilidade no GitHub, 8,4 vezes o total de 2025. Mais de 1,9 milhões de repositórios públicos elegíveis têm PVR ativo, e a fila de triagem subiu de 28,5% para 37,6% até ao fim de agosto.",
+      "porque_importa": "Para maintainers de projetos open source, o volume de reports e a fila de triagem crescem mais depressa do que a capacidade de resposta. Não há entrada da base sobre reporte privado de vulnerabilidades.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-cloud-google-com-blog-products-identity-67bdbed3",
+      "o_que_muda": "Newsletter do CISO do Google Cloud sobre o Security Summit 2026: a defesa tem de acompanhar a velocidade das máquinas. Recomenda integrar a segurança no ambiente do programador, substituir a confiança plana por governação dinâmica das permissões dos agentes e modernizar o SOC com operações autónomas.",
+      "porque_importa": "Liga-se à entrada sobre OWASP Top 10 para aplicações com LLM, que serve de lista de verificação na revisão de segurança. Não há entrada da base sobre a estratégia de CISO em si.",
+      "entradas": [
+        {
+          "id": "ia/seguranca/owasp-top-10-llm",
+          "titulo": "OWASP Top 10 para aplicações com LLM"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-ibm-granite-granite-d4a57c75",
+      "o_que_muda": "A IBM lançou o Granite Docling V2 em dois modelos abertos (Apache 2.0): um de 2B, o mais preciso, e um de 500M, quase tão preciso e mais rápido (18,49 páginas por segundo numa GPU). Convertem cada página num documento estruturado em DocLang, que sai para Markdown, HTML ou JSON.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento. A conversão de documentos não é tratada nas entradas existentes.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-valkey-io-blog-valkey-large-object-modul-c6d80484",
+      "o_que_muda": "Apresentado o Valkey Large Object Module, para valores de centenas de megabytes, como os blocos de KV cache de LLMs. Num teste, um nó sustentou 372–399 Gbps de leituras e escritas; a mediana de leitura ficou abaixo de 1 ms para objetos de 1 MiB e perto de 10 ms para 32 e 64 MiB. É o primeiro de três artigos.",
+      "porque_importa": "Liga-se à entrada sobre cache com Redis ou Valkey e à de prompt caching, que reutiliza prefixos já processados.",
+      "entradas": [
+        {
+          "id": "infraestrutura/cache-e-sessoes-redis-valkey",
+          "titulo": "Cache e sessões (Redis / Valkey)"
+        },
+        {
+          "id": "ia/api-claude/prompt-caching",
+          "titulo": "Prompt caching"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-developers-cloudflare-com-changelog-post-35590cde",
+      "o_que_muda": "O AI Gateway aceita até 10 entradas de metadados personalizados por pedido, em vez de cinco. Podem ser usadas em filtros de logs, limites de gasto e condições de routing dinâmico. O limite é de 12 KB; acima disso, o gateway remove entradas a partir do fim.",
+      "porque_importa": "Liga-se de forma indireta à entrada sobre observabilidade de LLM, onde os traces e os filtros por metadados ajudam a depurar e a medir custos.",
+      "entradas": [
+        {
+          "id": "ia/operacao/observabilidade-de-llm",
+          "titulo": "Observabilidade de aplicações com LLM"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-12-01-cloud-google-com-blog-topics-developers-31ce106e",
+      "o_que_muda": "Guia para criar métricas de avaliação personalizadas no ADK para agentes NL2SQL, porque as métricas integradas penalizam SQL válido com alias ou colunas extra. Propõe três camadas: trajetória das ferramentas, comparação determinística de resultados sem custo de LLM, e avaliação por rubrica com LLM-as-a-judge.",
+      "porque_importa": "Liga-se à entrada sobre frameworks de agentes, que inclui o Google ADK. Não há entrada da base sobre avaliação de agentes.",
+      "entradas": [
+        {
+          "id": "ia/agentes/frameworks-de-agentes",
+          "titulo": "Frameworks de agentes (OpenAI Agents SDK, Google ADK, LangGraph)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-langfuse-langfuse-releases-ta-77dcf9ec",
+      "o_que_muda": "Langfuse v4.89.0 (30 nov): os guardrails do AI Gateway passam a estar disponíveis em geral e aceitam saídas em JSON e SSE; Topics mostra custos faturáveis projetados nos mapas; a API v2 de observações devolve só os grupos de campos pedidos.",
+      "porque_importa": "Para quem usa o Langfuse, guardrails e custos passam a fazer parte do fluxo de observabilidade. Liga-se às entradas sobre observabilidade de LLM e otimização de custo da IA.",
+      "entradas": [
+        {
+          "id": "ia/operacao/observabilidade-de-llm",
+          "titulo": "Observabilidade de aplicações com LLM"
+        },
+        {
+          "id": "ia/otimizacao-de-custo-da-ia",
+          "titulo": "Otimização de custo da IA"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-blog-google-products-and-platforms-produ-fe0136cc",
+      "o_que_muda": "A Google está a lançar, globalmente nos próximos meses, uma nova definição no Histórico de Serviços de Pesquisa: pode manter o histórico ativo e, ao mesmo tempo, recusar que a atividade futura na Pesquisa, Maps e Shopping seja usada para treinar modelos de IA generativa.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento; é uma opção de privacidade do utilizador final, sem impacto nas ferramentas descritas na base.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-ibm-granite-granite-7f5ccf97",
+      "o_que_muda": "Lançado o Granite Embedding Vision R2, um modelo de 748 milhões de parâmetros que pesquisa imagens de páginas de documentos sem OCR, com vetor único, multivetores ou ambos. Codifica 35,3 páginas/s numa H200 e tem média nDCG de 0,721 em oito benchmarks. Licença Apache 2.0.",
+      "porque_importa": "Para RAG sobre PDF com gráficos, tabelas ou digitalizações, evita o pipeline de OCR e extração. Liga-se à pesquisa híbrida e ao reranking, aos embeddings e à leitura de PDF; a licença tem de ser confirmada modelo a modelo.",
+      "entradas": [
+        {
+          "id": "ia/rag/rag-recuperacao-contextual-hibrida-e-reranking",
+          "titulo": "Recuperação contextual, pesquisa híbrida e reranking"
+        },
+        {
+          "id": "ia/rag/embeddings-e-base-vetorial",
+          "titulo": "Embeddings e base vetorial"
+        },
+        {
+          "id": "ia/api-claude/visao-e-pdf",
+          "titulo": "Imagens e PDF"
+        },
+        {
+          "id": "ia/modelos-abertos/familias-de-modelos-abertos-e-licencas",
+          "titulo": "Famílias de modelos abertos e licenças"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-gaia-x-eu-miceliodata-gx-becomes-a-gaia-02199d8b",
+      "o_que_muda": "A MicelioData GX (MDGX), espaço de dados para a indústria têxtil coordenado pela MicelioData com a Kiwa España, tornou-se Projeto Qualificado da Gaia-X. Os fornecedores partilham dados na origem e decidem quem os usa; os certificados viajam como credenciais verificáveis.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento; trata-se de um espaço de dados setorial, sem tema técnico coberto pelas candidatas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-mistral-ai-news-mistral-multimodal-embed-39b251e9",
+      "o_que_muda": "A Mistral lançou o Mistral Multimodal Embed (Clipstral), um modelo de pesos abertos com 1,2 mil milhões de parâmetros que põe imagens, vídeos e texto multilingue num espaço de embeddings comum. Pesos e código no Hugging Face, licença Apache 2.0.",
+      "porque_importa": "Interessa a quem faz pesquisa ou classificação de media, porque o modelo pode ser descarregado e corrido por conta própria. A base não tem entrada sobre embeddings multimodais; as ligações são só pela API da Mistral e por servir modelos próprios.",
+      "entradas": [
+        {
+          "id": "ia/fornecedores/mistral-api",
+          "titulo": "Mistral API: modelos, preços, dados e inferência na UE"
+        },
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-nvidia-autofa-56b4826c",
+      "o_que_muda": "A NVIDIA apresentou o AutoFA, uma ferramenta open source para análise de falhas de modelos. Pretende ir além das pontuações agregadas e das taxonomias fixas, identificando modos de falha recorrentes entre trajetórias e benchmarks.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento: o texto trata de avaliação de modelos, tema que as candidatas não cobrem.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-openssf-org-newsletter-2026-11-30-openss-5d1b7564",
+      "o_que_muda": "A newsletter de novembro da OpenSSF anuncia três novos membros, o curso gratuito LFD126 sobre encontrar e corrigir vulnerabilidades com IA, a inscrição no exame SAIA e o lançamento do Zarf 1.0. Assinala ainda que a manutenção de rotina é um risco esquecido no desenvolvimento assistido por IA.",
+      "porque_importa": "A ligação à base é fraca: a única candidata é o Cyber Resilience Act, por causa do workshop do grupo de trabalho sobre o CRA referido na newsletter. O texto não descreve novas obrigações legais.",
+      "entradas": [
+        {
+          "id": "seguranca/cyber-resilience-act",
+          "titulo": "Cyber Resilience Act, obrigações de quem coloca software ou equipamentos no mercado da UE"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-n8n-io-n8n-releases-tag-v2-0a7f8bba",
+      "o_que_muda": "Publicada a release 2.50.4 do n8n (tag v2), a 30 de novembro. A página só traz a mensagem do commit e o nome da release, sem lista de alterações.",
+      "porque_importa": "Atualizar o n8n exige ler as notas da versão, e esta página não as contém. A base indica atualizar pelo menos uma vez por mês e explica os canais de versão.",
+      "entradas": [
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-n8n-io-n8n-releases-tag-n8n-4-33ee9b0f",
+      "o_que_muda": "Lançado o n8n 2.49.9 (30 de novembro). Correções: pede nova ligação quando o refresh token OAuth2 é recusado; atribui dados binários à execução que os guardou; deixa de repetir erros permanentes de fornecedores de LLM; guarda resultados de avaliação por caso de teste. Desempenho: carrega bibliotecas pouco usadas só na primeira chamada.",
+      "porque_importa": "Para quem mantém uma instância n8n, as correções tocam credenciais OAuth2 e nós de LLM. A base indica atualizar pelo menos uma vez por mês e explica os canais de versão e a licença fair-code.",
+      "entradas": [
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        },
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-github-com-n8n-io-n8n-releases-tag-n8n-4-12a19186",
+      "o_que_muda": "Pré-lançamento (marcado como pre-release) do n8n 2.50.4, a 30 de novembro. Traz correções semelhantes às da 2.49.9 e uma nova: o ai-builder usa modos de aprovação nas conversas do Assistente que criam agentes. Inclui também o carregamento tardio de bibliotecas.",
+      "porque_importa": "Por ser pré-lançamento, convém testá-lo antes de produção. A base descreve os nós de agente e LLM do n8n, onde estas correções incidem, e os canais de versão.",
+      "entradas": [
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        },
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-postgresql-org-about-news-pgday-paris-20-719da639",
+      "o_que_muda": "O pgDay Paris 2027 realiza-se a 18 de março de 2027 no Paris Marriott Opera Ambassador. Submissão de propostas aberta até 10 de janeiro de 2027; inscrições abertas (early-bird até 18 de fevereiro); chamada de patrocinadores a 3 de dezembro de 2026.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento; é um evento da comunidade PostgreSQL sem tema técnico coberto pelas candidatas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-postgresql-org-about-news-arcodash-02-op-681bded5",
+      "o_que_muda": "Saiu o arcodash 0.2, projeto open source (AGPL-3.0) de dashboards SQL e verificações de dados: frescura, taxa de nulos e número de linhas, com alerta por Slack ou email. Usa PostgreSQL como fonte e para guardar o seu estado; basta um papel de leitura. A versão 0.2.0 é beta inicial.",
+      "porque_importa": "Para quem quer dashboards e alertas sobre dados em PostgreSQL, liga-se à entrada de BI e dashboards. A base não tem entrada sobre verificações de qualidade de dados.",
+      "entradas": [
+        {
+          "id": "plataformas/bi-e-dashboards",
+          "titulo": "BI e dashboards (Metabase, Superset)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-inside-java-2026-11-30-quality-heads-up-a9b9809b",
+      "o_que_muda": "No JDK 28, o plugin strip-debug do jlink deixa de copiar para a imagem os ficheiros de depuração externos (.debuginfo, .diz, .dSYM, .pdb, .map). Quem os quiser manter deve usar --strip-java-debug-attributes --strip-native-debug-symbols=exclude-debuginfo-files.",
+      "porque_importa": "Só afeta quem gera runtimes com jlink a partir de módulos com símbolos de depuração externos. A base não tem entrada sobre jlink ou JDK; a candidata sobre build em Java não trata deste tema.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-digital-strategy-ec-europa-eu-en-news-co-0721ed1f",
+      "o_que_muda": "A Comissão Europeia tornou juridicamente vinculativos os compromissos da Meta ao abrigo do DSA: mecanismos de notificação e ação acessíveis para conteúdos ilegais e sistemas internos de reclamação no Instagram e no Facebook. A Meta tem quatro meses para os implementar.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento; é regulação de plataformas, tema que as candidatas não cobrem.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-huggingface-co-blog-arm-edge-ai-in-wonde-97ae606c",
+      "o_que_muda": "Artigo sobre IA no dispositivo: o Qwen3-TTS 0.6B corre num telemóvel vivo X300 com voz própria em 10 línguas. Num Samsung Galaxy S26, o Custom Voice tem latência de cerca de 240 ms num núcleo Arm com SME2; o Phonon-31M, de 31 milhões de parâmetros, tem cerca de 128 ms num Raspberry Pi 5.",
+      "porque_importa": "Mostra que modelos de voz abertos correm sem ligação à nuvem. A base não tem entrada sobre texto para voz nem edge; as candidatas sobre modelos abertos e OSI não se ligam diretamente a estes resultados.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-24-bunny-net-blog-pull-from-any-oci-registr-ef9fce32",
+      "o_que_muda": "O Magic Containers da bunny.net passa a puxar imagens de qualquer registry compatível com a especificação OCI Distribution (Harbor, GitLab, ECR, ACR, Artifact Registry, registry:2). Basta nome de servidor e credenciais, que são verificadas ao gravar; pode procurar-se uma imagem colando a referência.",
+      "porque_importa": "Permite implementar a partir do registry que a equipa já usa, sem espelhar imagens. Nenhuma entrada da base trata de registos ou alojamento de contentores.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-901bbe31",
+      "o_que_muda": "O Amazon Connect Customer passa a avaliar separadamente cada agente de IA de self-service que atendeu um contacto, com critérios pré-definidos (como a taxa de transferência para um humano e a completude das respostas) ou personalizados. As pontuações agregadas por agente aparecem nos dashboards de análise.",
+      "porque_importa": "Interessa a quem gere atendimento com agentes de IA, porque permite comparar desempenho por agente. Não há entrada da base sobre centros de contacto nem avaliação de agentes em produção.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-2e12fd23",
+      "o_que_muda": "O Amazon ECR Public passa a suportar conteúdo premium: é possível encontrar, comprar e puxar imagens de contentores pagas no mesmo registry. Os editores vendem pelo AWS Marketplace, a subscrição é verificada em cada pull, e o IAM controla quem pode puxar. As imagens são analisadas pelo Amazon Inspector.",
+      "porque_importa": "Para quem usa imagens de contentores de terceiros, acrescenta uma fonte paga com análise de vulnerabilidades visível antes da compra. A base tem entrada geral sobre a AWS, mas nada específico sobre registries de contentores.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-1ab10d1b",
+      "o_que_muda": "O Amazon SageMaker AI lança o SageMaker AI optimizer, uma experiência guiada por agente que avalia modelos contra critérios de qualidade, latência e custo, ordena-os num ranking e, em produção, pontua uma amostra do tráfego e alerta quando a qualidade cai. Opções: prompts, hiperparâmetros, SFT, RFT e DPO. Disponível em N. Virginia e Oregon.",
+      "porque_importa": "Liga-se ao fine-tuning, porque o texto menciona SFT, RFT e DPO. Não fala de Claude nem de Bedrock, por isso não se pode concluir daqui que o optimizer suporte modelos Claude.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/fine-tuning-do-claude",
+          "titulo": "Fine-tuning do Claude"
+        },
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-c4c3575f",
+      "o_que_muda": "A AWS Quick integra-se com o Kiro: pode planear-se na app de ambiente de trabalho e arrancar sessões Kiro no computador, várias em simultâneo, com aprovação para ações fora das permissões. A licença partilhada soma 500 créditos mensais por cada lugar Kiro de 20 dólares, num pool da conta e região. Pré-visualização em N. Virginia e Frankfurt.",
+      "porque_importa": "Para equipas AWS que usam agentes de código, liga a Quick ao Kiro. A base tem a entrada sobre agentes de código sem interface, mas o Kiro não aparece nela; a ligação é só ao conceito.",
+      "entradas": [
+        {
+          "id": "ia/agentes/agentes-de-codigo-sem-interface",
+          "titulo": "Agentes de código sem interface (Claude Code, Codex, Mistral Vibe, Gemini CLI, Antigravity)"
+        },
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-f6f082fd",
+      "o_que_muda": "Em pré-visualização, a AWS Quick passa a detetar mudanças relevantes em email, reuniões, chat, documentos, dashboards e notícias, e a preparar o seguimento no estilo do utilizador. Decide a urgência, pode enviar notificação no telemóvel, mostra as fontes e não envia nada sem aprovação.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento; é um produto de produtividade de escritório, sem tema técnico coberto pelas candidatas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-8c695413",
+      "o_que_muda": "Chegam 88 novos controlos proativos geridos pela AWS no CloudFormation e no CDK, para proteção de dados e continuidade. Evitam erros como apagar dados ou perturbar uma aplicação em execução. Os controlos de recursos em uso ficam por defeito em modo Warn (avisa e continua); em modo Fail, travam a implementação antes de alterar recursos. Sem custo extra.",
+      "porque_importa": "Quem implementa infraestrutura com CloudFormation, CDK ou SAM ganha uma verificação antes de alterar recursos. A base só tem a entrada geral da AWS, sem nada sobre CloudFormation ou CDK.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-30-aws-amazon-com-about-aws-whats-new-2026-09ea9012",
+      "o_que_muda": "O Amazon Connect Customer permite incorporar guias passo a passo em páginas do site, para o cliente concluir processos como pedidos de sinistro ou candidaturas a crédito. O mesmo guia serve agentes de contact center e clientes. Disponível em regiões como Frankfurt, Londres e Singapura.",
+      "porque_importa": "Só há ligação à entrada geral da AWS. A notícia não toca em alojamento de sites nem em nenhuma das outras entradas candidatas.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-3e82f469",
+      "o_que_muda": "Agentes que correm fora da VPC (no AgentCore Runtime ou em Lambda MicroVMs) passam a montar sistemas de ficheiros do S3 Files sem configurar acesso à VPC. Fica desligado por defeito, limitado às roles e utilizadores IAM autorizados, e o agente tem de estar na mesma região. Vale também para EFS, sem custo extra.",
+      "porque_importa": "Simplifica partilha de ficheiros entre agentes e o S3. Liga-se só à entrada geral da AWS; a base não tem entradas sobre AgentCore nem S3 Files.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-562c3ddd",
+      "o_que_muda": "O OpenSearch Service passa a guardar e pesquisar vetores à escala de biliões num só domínio (versão 3.9 ou superior), com latência p90 abaixo de 25 ms para dados quentes e recall acima de 90%. Com armazenamento otimizado para custo, o custo por vetor desce mais de 40 vezes. Disponível em 12 regiões, incluindo Frankfurt, Irlanda e Londres.",
+      "porque_importa": "Interessa a quem indexa volumes muito grandes de vetores para agentes. Liga-se só à entrada geral da AWS; a base não tem entradas sobre pesquisa vetorial.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-07bdf203",
+      "o_que_muda": "O Glue Data Catalog passa a registar automaticamente a linhagem (lineage) de dados e modelos: o que cada tarefa leu e produziu, até à coluna, num grafo de dependências consultável na consola, nas APIs ou em tabelas de sistema em SQL. Ativo por defeito no SageMaker AI e em versões suportadas do EMR e do Glue.",
+      "porque_importa": "Permite ver o que uma alteração afeta antes de a fazer e seguir um resultado até à origem. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-96c7e9bc",
+      "o_que_muda": "A AWS anuncia pré-visualização com acesso restrito do Amazon EC2 na edge, em quatro locais (Virginia, São Francisco, Dublin e Singapura). Permite correr uma rede de edge virtual própria e instâncias M8iden-edge, com controlo de encaminhamento e desempenho de pacotes, sem depender de colocation.",
+      "porque_importa": "Interessa só a quem opera redes de edge ou cargas de rede intensivas. Liga-se apenas à entrada geral da AWS; a base não tem entradas sobre edge.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-53a6b8ed",
+      "o_que_muda": "O VPC SSE connect integra serviços de um fornecedor SSE (Cisco, Netskope, Versa; Fortinet e Palo Alto em pré-visualização) dentro da rede construída com Transit Gateway ou Cloud WAN, sem tráfego a ir à nuvem do fornecedor e voltar. Dispensa conectores por VPC. Disponível em 29 regiões, com subscrição pelo AWS Marketplace.",
+      "porque_importa": "Interessa a quem gere acesso seguro de utilizadores a aplicações na AWS. Liga-se à entrada de acesso por identidade, sem portas abertas, e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "acesso-remoto/acesso-por-identidade-sem-portas-abertas",
+          "titulo": "Acesso por identidade, sem portas abertas"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-63fb6b12",
+      "o_que_muda": "O Amazon EMR passa a registar automaticamente a utilização das tarefas Spark e sessões interativas, em tabelas Iceberg só de leitura geridas no S3 Tables. Com SQL (Athena, Redshift, DuckDB ou outro motor Iceberg) dá para ver tarefas falhadas, as mais lentas e o vCPU e memória por aplicação. Requer EMR 8.2 ou superior, em três regiões.",
+      "porque_importa": "Útil para quem analisa custos, auditoria e saúde de pipelines de dados, sem criar ETL próprio. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-f972db21",
+      "o_que_muda": "O S3 passa a permitir ler cada parte de um multipart upload assim que chega, antes de o objeto estar completo, com a nova API GetPart (parte inteira ou intervalo de bytes). O evento s3:MultipartUpload:PartUploaded avisa quando a parte está pronta. Disponível para buckets de uso geral em todas as regiões.",
+      "porque_importa": "Permite processar dados em paralelo com o upload, por exemplo em ingestão de média ou transcrição. Liga-se só à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-b6c221a7",
+      "o_que_muda": "A partir de 1 de dezembro de 2026, as tabelas de inventário em tempo real do S3 Metadata deixam de ter taxa mensal nos buckets com mais de mil milhões de objetos. O preço passa a ser o mesmo para qualquer tamanho, aplica-se automaticamente às tabelas existentes e vale em todas as regiões onde o S3 Metadata existe.",
+      "porque_importa": "Interessa a quem consulta por SQL o conteúdo de buckets grandes. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-62d00708",
+      "o_que_muda": "O S3 Tables passa a aceitar escrita direta de linhas em tabelas Apache Iceberg com uma chamada à API PutRows, em JSON ou Avro OCF, sem infraestrutura de ingestão. Valida as linhas contra o esquema, grava em Parquet e compacta ficheiros. As linhas ficam consultáveis em cerca de um minuto. A AWS indica poupança até 80% face a ingestão própria.",
+      "porque_importa": "Útil para quem envia dados em fluxo (logs, eventos IoT, cliques) para um lakehouse. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-9d1dcb83",
+      "o_que_muda": "O S3 Storage Lens passa a dar métricas das tabelas S3 Tables, do nível de uma tabela até à organização. A camada gratuita mostra layout e crescimento; a camada avançada opcional identifica metadados inchados, partições desequilibradas ou manutenção desativada. Disponível em todas as regiões, exceto GovCloud e China.",
+      "porque_importa": "Ajuda a otimizar desempenho e custo de tabelas Iceberg geridas, sem construir ferramentas próprias. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-c1e52ef6",
+      "o_que_muda": "Os buckets de uso geral do S3 podem ser configurados com S3 Intelligent-Tiering como classe de armazenamento por defeito. Objetos enviados sem classe indicada ficam em Intelligent-Tiering em vez de S3 Standard, sem mudar código de upload. Pedidos com classe explícita continuam a funcionar. Sem custo além do preço normal, em todas as regiões.",
+      "porque_importa": "Centraliza a classe de armazenamento no bucket, sem tocar nos clientes de upload. Liga-se só à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-8923901b",
+      "o_que_muda": "A propagação de identidade de confiança (TIP) passa a funcionar com federação IAM (Okta, Entra ID, Ping) em SageMaker, Lake Formation, Glue, EMR, Redshift, MWAA Serverless e S3 Access Grants. Cada pedido fica associado à pessoa, e não só à role partilhada; o CloudTrail regista o utilizador. Sem custo adicional.",
+      "porque_importa": "Permite dar acesso a dados por utilizador ou grupo e auditar a pessoa real. Liga-se à entrada geral da AWS e à do Microsoft Azure e Entra ID.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "nuvem/microsoft-azure-e-entra-id",
+          "titulo": "Microsoft Azure e Entra ID"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-1b4af955",
+      "o_que_muda": "O Glue Data Catalog passa a importar metadados dos datasets da conta com um clique (S3, Glue, Redshift, RDS, Aurora, DynamoDB, MSK, Kinesis, SageMaker AI e outros). Permite anotar com contexto de negócio (glossários, campos próprios, links) e pesquisar por significado. Fica em tabelas Iceberg geridas; disponível em 32 regiões comerciais.",
+      "porque_importa": "Ajuda agentes e analistas a encontrar o dataset certo antes de responder. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-4f23fcec",
+      "o_que_muda": "Entrada com o mesmo título da anterior e sem texto da página. O resumo, truncado, diz que a TIP passa a aplicar-se também à federação IAM e que a configuração com o IAM Identity Center foi simplificada.",
+      "porque_importa": "Sem texto completo não é possível confirmar detalhes. Parece duplicar a entrada anterior; convém verificar antes de a tratar como anúncio separado.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-5ba99f30",
+      "o_que_muda": "O Glue Data Catalog passa a integrar-se com o Snowflake Horizon Catalog e o Databricks Unity Catalog, que se instanciam como catálogos novos com credenciais de leitura. Traz tabelas, modelos e metadados, atualizados por agenda, e junta o lineage de todos num só grafo. Disponível em todas as regiões do Glue Data Catalog.",
+      "porque_importa": "Dá uma visão única dos dados mesmo com vários catálogos. Liga-se com cautela à entrada de multi-cloud e saída, e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "nuvem/multi-cloud-lock-in-e-saida",
+          "titulo": "Multi-cloud, lock-in e saída"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-c9c3862c",
+      "o_que_muda": "O AWS Glue oferece workers com processadores Graviton: até 30% mais rápidos em tarefas Spark de integração de dados e 10% mais baratos que os x86. Para mudar um job basta trocar o tipo de worker; a lógica mantém-se. A partir do Glue 6.1 é o defeito. Disponível no Glue 6.0 ou superior em todas as regiões comerciais, GovCloud e China.",
+      "porque_importa": "Reduz o custo de pipelines de dados sem mudar código. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-0d11a78f",
+      "o_que_muda": "O AWS Glue 6.1 está disponível em GA: pipelines existentes correm até 35% mais depressa e até 40% mais baratos face ao Glue 6.0 em x86, sem mudar a lógica. Traz linhagem automática, tabelas de sistema de utilização, vistas materializadas Iceberg com atualização incremental, Spark 4.1.3 e Python 3.14. Corre por defeito em Graviton.",
+      "porque_importa": "Interessa a quem mantém jobs Glue; a migração pode ser assistida por um agente de upgrade. Liga-se à entrada de big data e lakehouse e à geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-aws-amazon-com-about-aws-whats-new-2026-9c87609b",
+      "o_que_muda": "O AWS Certificate Manager lança os planos Essentials e Pro, para ver e atuar sobre certificados de todas as contas e regiões de uma organização AWS a partir de um só sítio. O Pro acrescenta certificados da AWS Private CA. Certificados públicos pedidos ao ACM passam a não ter custo adicional. Exige AWS Organizations, sem mínimos.",
+      "porque_importa": "Interessa a equipas de segurança com várias contas AWS. Liga-se só à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-28-developers-cloudflare-com-changelog-post-9f460a38",
+      "o_que_muda": "Os Workers passam a aceitar redirect: \"error\" em fetch() e Request, completando os três modos do WHATWG Fetch (follow, manual, error). Com um estado de redirecionamento (301, 302, 303, 307, 308), o fetch rejeita com TypeError sem contactar o destino, mesmo sem cabeçalho Location. Fica ativo por defeito a partir da data de compatibilidade 2026-12-22; antes disso, usa-se a flag fetch_redirect_error.",
+      "porque_importa": "Serve para não reencaminhar cabeçalhos sensíveis (Cookie, X-API-Key, Authorization) nem seguir redirecionamentos para hosts não validados. A base tem o Cloudflare Access com service tokens, que envia credenciais em cabeçalhos; a notícia não fala desses tokens, a ligação é só pelos cabeçalhos.",
+      "entradas": [
+        {
+          "id": "publicacao/service-tokens-do-cloudflare-access",
+          "titulo": "Service tokens do Cloudflare Access (um programa a entrar numa aplicação protegida)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-rfc-editor-org-info-rfc10083-4eaedcbc",
+      "o_que_muda": "Publicado como Proposed Standard em novembro de 2026, o RFC 10083 define um modelo de dados YANG para gerir o protocolo AMT (Automatic Multicast Tunneling), que entrega tráfego multicast a recetores sem conectividade multicast, usando encapsulamento UDP e replicação unicast.",
+      "porque_importa": "Sem ligação clara a nenhuma entrada da base: a notícia trata de um modelo de gestão de rede para multicast, tema que a base não cobre.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-rfc-editor-org-info-rfc10064-da1dd449",
+      "o_que_muda": "Publicado como Proposed Standard em novembro de 2026, o RFC 10064 define um modelo de dados YANG para o Network Slice Service do RFC 9543, usado na interface entre cliente e fornecedor para subscrever, alterar ou eliminar serviços de network slicing.",
+      "porque_importa": "Sem ligação clara a nenhuma entrada da base: é um modelo de serviço de redes, fora dos temas da base de conhecimento.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-29-inside-java-2026-11-29-jvm-memory-debugg-5a74118c",
+      "o_que_muda": "Sessão gravada na JavaOne 2026 sobre diagnóstico de memória na JVM: recolha e análise de heap dumps, logs de GC e saída do NMT, e agentes de IA construídos com LangChain4j para correlacionar erros e sugerir ações para resolver problemas de memória.",
+      "porque_importa": "Sem ligação direta a nenhuma entrada da base. A entrada mais próxima é a de agentes, mas a sessão não trata de como os construir.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-28-bunny-net-blog-20-things-you-can-build-w-b53b2af8",
+      "o_que_muda": "Artigo com 20 ideias de scripts para os webhooks do Bunny Stream e o Edge Scripting (TypeScript sem servidor), com código inicial para organizar vídeos em coleções, gerar transcrições pesquisáveis a partir de legendas WebVTT, regras de upload e alertas.",
+      "porque_importa": "Sem ligação clara a nenhuma entrada da base: a notícia é sobre uma plataforma de vídeo específica e os seus webhooks.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-github-com-ollama-ollama-releases-tag-v0-10d02069",
+      "o_que_muda": "Pré-lançamento v0.40.20-rc0 do Ollama. A única alteração listada é a atualização do llama-server (#19953).",
+      "porque_importa": "Liga-se de forma indireta à entrada sobre servir modelos próprios em local com llama.cpp ou Ollama, mas a notícia é só uma atualização de versão de pré-lançamento.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-74806a76",
+      "o_que_muda": "O motor otimizado para observabilidade do Amazon OpenSearch Service passa a publicar dados em Amazon S3 Tables através de publish policies, que criam tabelas Apache Iceberg na conta AWS. Podem ser consultadas com EMR Serverless, DuckDB e outras ferramentas. Sem custo adicional no motor com OpenSearch 3.9, em 12 regiões; o armazenamento S3 Tables e os serviços de consulta têm custo standard.",
+      "porque_importa": "Permite reutilizar dados de observabilidade com outras ferramentas de análise sem pipeline paralelo nem carga extra no OpenSearch. Liga-se à entrada sobre lakehouse em Iceberg e à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "base-de-dados/big-data-e-lakehouse",
+          "titulo": "Big data e lakehouse (Parquet, Delta, Iceberg, Spark, Kafka)"
+        },
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-aws-amazon-com-about-aws-whats-new-2026-29c243ac",
+      "o_que_muda": "O Amazon Timestream for InfluxDB 3 passa a suportar clusters heterogéneos: cada função de nó (writer, reader, compactor) pode ter um tamanho de instância diferente, definido na criação ou ao adicionar nós. Sem custo extra; paga-se o preço standard de cada nó ao tamanho escolhido.",
+      "porque_importa": "Permite dimensionar cada função do cluster de forma independente, sem pagar capacidade extra em nós já bem dimensionados. Liga-se só à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-aws-amazon-com-about-aws-whats-new-2026-1dbefb32",
+      "o_que_muda": "O Amazon CloudWatch passa a oferecer enriquecimento OpenTelemetry básico para métricas de serviços AWS, sem custo adicional. As métricas viram pontos OpenTelemetry consultáveis em PromQL, com atributos de recurso (ARN, cloud, região, conta). O enriquecimento por tags de recurso é cobrado à parte.",
+      "porque_importa": "Permite consultar métricas AWS com PromQL sem custo extra no enriquecimento básico. Liga-se à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-cisa-gov-news-events-alerts-2026-11-27-c-61c94190",
+      "o_que_muda": "A CISA acrescentou três vulnerabilidades ao catálogo KEV por haver evidência de exploração ativa: CVE-2026-120705 e CVE-2026-129243 (OSGeo GeoServer) e CVE-2026-136716 (Drupal Core). O BOD 26-04 manda as agências federais dos EUA priorizar a correção das vulnerabilidades do catálogo em ativos expostos.",
+      "porque_importa": "Indica quais as falhas a corrigir primeiro, e o catálogo KEV é uma referência de priorização. A entrada mais próxima trata de testes de segurança ativos, sem falar de gestão de vulnerabilidades.",
+      "entradas": [
+        {
+          "id": "seguranca/testes-de-seguranca-ativos",
+          "titulo": "Testes de segurança ativos"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-aws-amazon-com-about-aws-whats-new-2026-8abef571",
+      "o_que_muda": "O Amazon Neptune passa a ter Neptune Graph Sessions, um modo para agentes que escala memória e CPU automaticamente e vai a zero quando está inativo. Cria-se um grafo por agente, utilizador ou tarefa com início em 4 ou 8 s-NCU, até ao dobro de memória, sem o mínimo de 16 m-NCU de um grafo provisionado. Consulta-se com openCypher.",
+      "porque_importa": "Permite um grafo por conversa ou tarefa sem pagar o mínimo de um grafo provisionado, útil para GraphRAG e agentes. Liga-se à entrada geral da AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-blog-rust-lang-org-2026-11-27-rust-1-100-b06faf8d",
+      "o_que_muda": "Foi publicada a versão de correção Rust 1.100.1. Corrige uma regressão em que alguns tipos não eram inferidos como tendo implementações de Iterator, causada por uma alteração à versão const instável de Iterator introduzida na 1.100.0, que foi revertida.",
+      "porque_importa": "Quem usa a 1.100.0 deve atualizar para a 1.100.1 com rustup update stable. Liga-se à entrada sobre toolchain e versões do Rust.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-ollama-ollama-releases-tag-v0-67fde3f5",
+      "o_que_muda": "Lançamento v0.40.19 do Ollama, a versão marcada como mais recente. Inclui acelerar históricos curtos no inkling2, compactar os buffers de histórico Engram no mlxrunner e atualizar o llama-server.",
+      "porque_importa": "Sem ligação clara a nenhuma entrada da base: são alterações internas do runtime, sem impacto descrito para quem usa a base de conhecimento.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-blog-n8n-io-deterministic-ai-7b0c9a35",
+      "o_que_muda": "Artigo do blog do n8n sobre pipelines de IA determinísticas: o que as distingue de sistemas não determinísticos, o espectro entre totalmente determinístico, workflow agêntico e agente autónomo, e padrões em que as ações do agente ficam dentro de uma estrutura determinística que controla entradas e saídas.",
+      "porque_importa": "Dá razões (auditabilidade, testes, custos previsíveis) e padrões para pôr um agente em produção sem loops de erro ou custos imprevisíveis. Liga-se à entrada sobre agentes e MCP no n8n.",
+      "entradas": [
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-blog-n8n-io-fault-tolerance-c9c19f0c",
+      "o_que_muda": "Artigo do blog do n8n sobre tolerância a falhas em workflows de IA: redundância, replicação, monitorização e failover, e padrões como retries com backoff exponencial e jitter, circuit breakers e checkpointing. Trata também de falhas que chegam como sucesso.",
+      "porque_importa": "Ajuda a não repetir ações já feitas em chamadas de API e a retomar workflows sem recomeçar. Liga-se às entradas sobre workflows e webhooks no n8n e a agentes com MCP.",
+      "entradas": [
+        {
+          "id": "n8n/api-webhooks-e-workflows",
+          "titulo": "API, webhooks e workflows no n8n"
+        },
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-nngroup-com-articles-usability-testing-1-c6a4b52f",
+      "o_que_muda": "Artigo introdutório da NN/g sobre teste de usabilidade: observar pessoas a realizar tarefas realistas numa interface para encontrar problemas e oportunidades. Descreve os elementos (facilitador, tarefas, design, participante), os tipos de teste e o custo.",
+      "porque_importa": "Sem ligação clara a nenhuma entrada da base: a base tem entradas de design, mas nenhuma sobre teste de usabilidade.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-eslint-org-blog-2026-11-eslint-v10-16-0-cb64bb8a",
+      "o_que_muda": "Lançado o ESLint v10.16.0. A fusão de configurações ficou cerca de duas vezes mais rápida em benchmarks, sem alterações necessárias do utilizador. Novas sugestões de correção em no-new-native-nonconstructor, no-eq-null e eqeqeq, e correções em várias regras.",
+      "porque_importa": "Não exige alterações no projeto e traz sugestões de correção automática para comparações com == e null. Sem ligação clara a nenhuma entrada da base.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-keycloak-org-2026-11-workflows-part-1-au-1b848d9b",
+      "o_que_muda": "Primeiro artigo de uma série sobre os Workflows do Keycloak: automações definidas em YAML que reagem a eventos (como criação de utilizador), com condições e passos com atraso. Mostra três casos: onboarding, desativação de contas inativas e revogação de acesso administrativo temporário.",
+      "porque_importa": "Automatiza o ciclo de vida de utilizadores e a revogação de acessos temporários, que costumam ficar por retirar. Liga-se à entrada sobre acesso privilegiado temporário no Azure.",
+      "entradas": [
+        {
+          "id": "nuvem/azure-pim",
+          "titulo": "Azure PIM (Privileged Identity Management)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-github-com-docker-compose-releases-tag-v-2739f0a3",
+      "o_que_muda": "Lançado o Docker Compose v5.8.1, com correções: o up --wait espera por todas as réplicas e por service_completed_successfully, os hooks pre_stop correm antes de parar contentores, e há melhorias na cache OCI e na validação de opções de logs, eventos e publicação.",
+      "porque_importa": "Corrige o comportamento do --wait com várias réplicas, relevante para quem escala serviços. Liga-se à entrada sobre escalonar com réplicas.",
+      "entradas": [
+        {
+          "id": "docker/escalonar-com-replicas",
+          "titulo": "Escalonar com réplicas"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-huggingface-co-blog-video-trainium3-5eb33fe4",
+      "o_que_muda": "Artigo da Hugging Face sobre gerar vídeos com LTX-2.5 numa máquina AWS Trainium3 (trn3.48xlarge, 64 NeuronCores) via diffusers. Um clip de 10 segundos com som demora 22 a 23 s, com meia máquina, depois de os modelos carregarem, a 2048×1024.",
+      "porque_importa": "Mostra que se pode correr geração de vídeo com diffusers em Trainium3 com desempenho comparável à API online da LTX. Sem ligação direta a nenhuma entrada da base.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-developers-cloudflare-com-changelog-post-0c676806",
+      "o_que_muda": "As expressões das Rules passam a poder procurar cookies de resposta pelo nome, com dois campos: http.response.set_cookies (cookies do cabeçalho atual, com as alterações de fases anteriores) e raw.http.response.set_cookies (cookies originais). Exemplo: corresponder a uma resposta que define o cookie app com o valor preview.",
+      "porque_importa": "A base não tem entrada sobre expressões de Rules ou cookies de resposta, por isso não há ligação clara a nenhuma entrada.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-developers-cloudflare-com-changelog-post-b5e2e15a",
+      "o_que_muda": "Cinco novos campos das Rules para inspecionar pedidos multipart: cabeçalhos por parte, nomes e valores dos cabeçalhos, texto antes do primeiro delimitador (preâmbulo) e contagem de partes vazias. Exemplo: corresponder a um cabeçalho personalizado da primeira parte. Requer plano Enterprise, com limites de inspeção do corpo do pedido.",
+      "porque_importa": "Quem usa WAF à frente das aplicações pode filtrar pedidos multipart com mais detalhe, mas só no plano Enterprise. A base trata de WAF e rate limit de forma geral, sem detalhar estes campos.",
+      "entradas": [
+        {
+          "id": "seguranca/rate-limit-e-waf",
+          "titulo": "Rate limit e WAF"
+        },
+        {
+          "id": "publicacao/waf-e-protecao-ddos",
+          "titulo": "WAF e proteção DDoS"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-developers-cloudflare-com-changelog-post-5729d9bc",
+      "o_que_muda": "Listas personalizadas de IP e de números de sistema autónomo (ASN) passam a funcionar em filtros do lado da resposta, incluindo Response Header Transform Rules e contagem de rate limit, e em regras do CDN como WAF personalizado, Cache Rules, Redirect Rules e Request Header Transform Rules. As listas ASN continuam exclusivas de Enterprise.",
+      "porque_importa": "Permite reutilizar os mesmos grupos de redes nos pedidos e nas respostas, o que interessa a quem configura WAF e rate limit. Não altera planos, quotas nem o suporte a expressões de ação dinâmica.",
+      "entradas": [
+        {
+          "id": "seguranca/rate-limit-e-waf",
+          "titulo": "Rate limit e WAF"
+        },
+        {
+          "id": "publicacao/waf-e-protecao-ddos",
+          "titulo": "WAF e proteção DDoS"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-github-com-junit-team-junit-framework-re-0103332b",
+      "o_que_muda": "Foi lançada a JUnit 5.14.5, que combina Platform 1.14.5, Jupiter 5.14.5 e Vintage 5.14.5. As notas completas estão na página de release, que o texto recebido não reproduz.",
+      "porque_importa": "Quem escreve testes Java com JUnit 5 fica com uma versão nova da plataforma e dos motores de testes.",
+      "entradas": [
+        {
+          "id": "java/testes",
+          "titulo": "Testes"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-digital-strategy-ec-europa-eu-en-funding-dd494b23",
+      "o_que_muda": "A Comissão Europeia abriu um concurso para adquirir uma «Online Safety App» de apoio a vítimas de cyberbullying na UE, com apoio aos Estados-Membros para a adaptar, lançar e promover. Abertura a 26 de novembro de 2026 e fecho a 2 de fevereiro de 2027. Só o resumo foi recebido; a página não tem texto.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base, que trata de software, Rust, Java, Python e MCP, e não de concursos públicos de segurança online.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-cloud-google-com-blog-ko-topics-gaming-k-902fd27f",
+      "o_que_muda": "Artigo de caso (série The Blueprint) sobre a Kult, startup de Londres que constrói um companheiro para jogos, que corre com a sessão, responde por voz e num ecrã auxiliar. Usa Gemini Flash em cada turno e modelos mais avançados uma vez por jogo, com roteamento entre Gemini Platform e Gemini Developer API, em Google Kubernetes Engine. O texto recebido está truncado.",
+      "porque_importa": "Mostra uma arquitetura com modelos Gemini de escalões diferentes por custo e latência, o que liga à base sobre a API do Gemini.",
+      "entradas": [
+        {
+          "id": "ia/fornecedores/gemini-api",
+          "titulo": "Gemini API: modelos, batch, cache, grounding e dados"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-developers-cloudflare-com-changelog-post-ed103921",
+      "o_que_muda": "A linguagem Rules ganha funções HMAC (md5, sha1, sha256, sha512), sign_sigv4_hmac_sha256(), format_date() e encode_hex(), para assinar leituras a buckets privados do Amazon S3 e do Google Cloud Storage em Request Header Transform Rules. HMAC e SigV4 estão em Pro, Business e Enterprise; format_date() em todos os planos.",
+      "porque_importa": "A base não tem entrada sobre assinatura de pedidos a armazenamento na nuvem. Quem constrói o canonical request e a string a assinar continua responsável por isso.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-github-com-n8n-io-n8n-releases-tag-n8n-4-32ee997c",
+      "o_que_muda": "Foi publicado o n8n@2.49.8, a 27 de novembro de 2026. A nota de versão tem só o título e a data, sem lista de alterações.",
+      "porque_importa": "Quem mantém n8n em produção tem mais uma versão para avaliar. A base trata da atualização do n8n e dos canais de versão.",
+      "entradas": [
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-27-github-com-n8n-io-n8n-releases-tag-n8n-4-15a1963f",
+      "o_que_muda": "Foi publicado o n8n@2.50.3, marcado como pre-release, a 27 de novembro de 2026. Correção: uma execução de agente de chat parada aparece como linha de estado. Funcionalidade: o pensamento e as chamadas de ferramentas passam a mostrar-se num único registo de atividade no editor.",
+      "porque_importa": "Afeta o nó AI Agent e o chat de agentes no editor. Como é pre-release, a base sobre canais de versão é relevante para decidir se se usa em produção.",
+      "entradas": [
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-09-30-github-com-pyo3-pyo3-releases-tag-v0-29-986991b3",
+      "o_que_muda": "PyO3 0.29.3 traz correções à série 0.29: ajuste à opção de desligar o raw-dylib no Windows, suporte ao GraalPy no Windows, pequenas otimizações, correções ao experimental-inspect (geração de stubs) e de FFI. A 0.30 está prevista para algumas semanas depois.",
+      "porque_importa": "Quem liga Rust a Python com PyO3 e maturin tem uma versão de correções para a série 0.29 antes da 0.30.",
+      "entradas": [
+        {
+          "id": "rust/ia-rust-a-acelerar-python",
+          "titulo": "Rust por baixo de Python (PyO3 e maturin)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-13-github-com-pyo3-pyo3-releases-tag-v0-30-b2915644",
+      "o_que_muda": "PyO3 0.30.0 confirma testes com Python 3.15.0 final, deixa de suportar Python 3.8 e sobe a versão mínima de Rust para 1.85. Traz novos wrappers PyFrozenDict (3.15+) e PyContext, ficheiros de build meson e melhorias ao experimental-inspect.",
+      "porque_importa": "Quem usa PyO3 tem de rever a versão mínima de Rust e de Python antes de atualizar. A base trata das versões do Rust e das ligações ao Python.",
+      "entradas": [
+        {
+          "id": "rust/ia-rust-a-acelerar-python",
+          "titulo": "Rust por baixo de Python (PyO3 e maturin)"
+        },
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-14-github-com-pyo3-pyo3-releases-tag-v0-30-b39157d7",
+      "o_que_muda": "PyO3 0.30.1 é um relançamento da 0.30.0: a publicação no crates.io falhou por causa de alterações de segurança no CI. Em vez de apagar a tag falhada, criou-se uma nova, depois de corrigidos os problemas.",
+      "porque_importa": "A versão a usar é a 0.30.1, com o mesmo conteúdo da 0.30.0. A base trata do PyO3 e maturin para publicar bibliotecas.",
+      "entradas": [
+        {
+          "id": "rust/ia-rust-a-acelerar-python",
+          "titulo": "Rust por baixo de Python (PyO3 e maturin)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-09-08-github-com-ericlbuehler-mistral-rs-relea-f5a3af30",
+      "o_que_muda": "mistral.rs v0.9.3 traz FP8 e decodificação concorrente DFlash, uma métrica de capacidade de sequências, códigos de erro do servidor alinhados com a OpenAI, melhor suporte a Anthropic Messages e Claude Code, e suporte a checkpoints ModelOpt e compressed-tensors. Inclui também NVFP4.",
+      "porque_importa": "Quem serve modelos de IA em Rust com mistral.rs ganha um servidor compatível com a API da OpenAI mais completo e com mais formatos de quantização.",
+      "entradas": [
+        {
+          "id": "rust/ia-inferencia-em-rust",
+          "titulo": "Servir modelos de IA em Rust"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-09-24-github-com-ericlbuehler-mistral-rs-relea-fca3ba35",
+      "o_que_muda": "mistral.rs v0.9.4 é uma versão de correções: dependências com alertas de segurança, validação de nomes de ficheiros e de identificadores de chat, limites para frames de GIF e amostras de áudio, e guarda de pedidos remotos partilhada com as ferramentas de pesquisa web.",
+      "porque_importa": "Quem corre mistral.rs como servidor fica com correções de segurança do lado do servidor e da interface. A base trata de servir modelos de IA em Rust.",
+      "entradas": [
+        {
+          "id": "rust/ia-inferencia-em-rust",
+          "titulo": "Servir modelos de IA em Rust"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-19-github-com-ericlbuehler-mistral-rs-relea-fba3b8a2",
+      "o_que_muda": "mistral.rs v0.9.5 corrige a leitura de delimitadores de chamadas de ferramenta e de raciocínio (só como tokens especiais), acrescenta suporte a Qwen3.8-Flash-Next e a CUDA 13.4, e passa a usar Metal Paged Attention como backend por defeito. Corrige também um deadlock no ISQ.",
+      "porque_importa": "Muda o backend por defeito em Metal e amplia os modelos e CUDA suportados. A base trata de servir modelos de IA em Rust.",
+      "entradas": [
+        {
+          "id": "rust/ia-inferencia-em-rust",
+          "titulo": "Servir modelos de IA em Rust"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-09-22-blog-rust-lang-org-2026-09-22-announcing-1a1048cf",
+      "o_que_muda": "A Rust Foundation, com financiamento do Rust Leadership Council e da AWS, abriu um lugar de Maintainer in Residence a tempo inteiro para a equipa do Cargo, por pelo menos 12 meses. Scott Schafer, da equipa do Cargo e da Rust Docker, foi o escolhido. A equipa tinha perdido membros e financiamento.",
+      "porque_importa": "O Cargo é o gestor de dependências e de build do Rust, e a manutenção reforçada pode afetar a evolução das ferramentas de toolchain e de dependências.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-01-blog-rust-lang-org-2026-10-01-rust-1-99-b23743b8",
+      "o_que_muda": "Rust 1.99.0 estabiliza funções variádicas extern \"C\" escritas em Rust (tipo VaList), a obtenção de layout a partir de ponteiros raw, e várias APIs como Box::into_non_null, Vec::into_parts e std::fs::set_times. Recomenda não desalocar memória depois de Box::leak; usar Box::into_non_null ou Box::into_raw.",
+      "porque_importa": "A recomendação sobre Box::leak e as funções unsafe afetam quem escreve código com unsafe e gere memória manualmente. Uma versão estável sai a cada seis semanas.",
+      "entradas": [
+        {
+          "id": "rust/seguranca-em-rust",
+          "titulo": "Segurança em Rust"
+        },
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-02-blog-rust-lang-org-2026-10-02-demoting-i-bb8e2244",
+      "o_que_muda": "A partir do Rust 1.100.0, os targets Windows de 32 bits deixam de ter ferramentas de host: i686-pc-windows-msvc passa a Tier 1 sem host tools e i686-pc-windows-gnu a Tier 2 sem host tools. Deixa de ser possível instalar toolchains em hosts de 32 bits; a biblioteca padrão continua distribuída. Recomenda-se compilação cruzada a partir de um host de 64 bits.",
+      "porque_importa": "Quem compila para Windows de 32 bits tem de passar a compilar cruzadamente a partir de um host de 64 bits. A base trata das versões do toolchain, incluindo a 1.100.0.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-15-blog-rust-lang-org-2026-10-15-rust-1-99-b926e85a",
+      "o_que_muda": "Rust 1.99.1 é um ponto de correção que resolve quatro regressões: símbolo wcslen em falta em alguns targets (incluindo UEFI), retorno de bool por FFI em x86_64, e rust-lld que falhava no macOS sem o libLLVM.",
+      "porque_importa": "Quem usa o Rust 1.99 em UEFI, FFI ou macOS deve atualizar para a 1.99.1. A base trata de versões e do toolchain.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-20-blog-rust-lang-org-2026-10-20-rustup-1-2-023c49c5",
+      "o_que_muda": "rustup 1.29.2 atualiza rustls-webpki e webpki-root-certs para corrigir o problema dos certificados intermédios eMudhra (CVE-2026-111943, RUSTSEC-2026-0382). Atualiza-se com rustup self update. Antivírus podem bloquear a instalação de rust-docs durante algumas semanas.",
+      "porque_importa": "Corrige um problema de certificados de segurança em quem instala o Rust com rustup. A base trata do toolchain e das dependências.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-10-26-blog-rust-lang-org-2026-10-26-how-to-fun-610d5115",
+      "o_que_muda": "A equipa de financiamento do Rust indica três formas de apoiar o projeto com dinheiro: o Rust Foundation Maintainers Fund ou o RustNL Maintainers Team para manutenção geral; Project Goals financiáveis para funcionalidades concretas; e o GitHub Sponsors de cada contribuidor.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento: a notícia trata de financiamento do projeto Rust, e as entradas tratam da linguagem e do seu uso.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-03-blog-rust-lang-org-2026-11-03-rustup-1-2-5d3df51e",
+      "o_que_muda": "Sai o rustup 1.29.3, a ferramenta recomendada para instalar Rust. Corrige o erro «Illegal instruction» em certos processadores x86_64 sem SSE4.1 e o erro «lock() not supported» no Solaris. Atualiza-se com `rustup self update`.",
+      "porque_importa": "A entrada sobre toolchain trata de como o projeto fixa a versão do Rust, gerida pelo rustup. A notícia indica que, se a autoatualização falhar, se pode substituir o binário manualmente, e que antivírus podem bloquear o rustup.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-11-blog-rust-lang-org-2026-11-11-gsoc-2026-829e1084",
+      "o_que_muda": "O Rust Project participou pela terceira vez no Google Summer of Code de 2026, com 13 projetos, todos aprovados na avaliação final. Houve menos projetos do que em 2025, sobretudo por limitação de capacidade de mentoria.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento: a notícia descreve um programa de mentoria e não traz práticas técnicas de Rust.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-12-blog-rust-lang-org-2026-11-12-rust-1-100-58cc6b94",
+      "o_que_muda": "Sai o Rust 1.100.0 (12 de novembro de 2026). Estabiliza o tipo never (`!`), após dez anos e cinco tentativas falhadas, a Allocator API e a DropGuard API, entre outras novidades. Nas edições anteriores a 2024, o fallback do tipo never passa a `!` em vez de `()`, o que pode afetar código em casos raros.",
+      "porque_importa": "A base de conhecimento indica que sai uma versão estável a cada seis semanas, que a 1.100.0 sai a 12 de novembro e que a edição atual é a 2024. A mudança do fallback afeta sobretudo código em edições anteriores.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-16-blog-rust-lang-org-2026-11-16-enabling-p-d2b3223c",
+      "o_que_muda": "A frontend paralela do compilador Rust passa a estar ativa por defeito no canal nightly desde a versão nightly-2026-11-14, para encontrar problemas antes da estabilização. Com 8 threads, o cargo check ficou até quase três vezes mais rápido em alguns crates testados; noutros quase não mudou.",
+      "porque_importa": "Por enquanto só o canal nightly é afetado. A entrada de toolchain explica que o projeto fixa o toolchain em rust-toolchain.toml, o que interessa a quem experimenta o nightly.",
+      "entradas": [
+        {
+          "id": "rust/toolchain-edicoes-e-dependencias",
+          "titulo": "Toolchain, edições e dependências"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-aws-amazon-com-about-aws-whats-new-2026-c52e6af9",
+      "o_que_muda": "O Amazon RDS for PostgreSQL passa a suportar as versões menores 18.7, 17.12, 16.16, 15.20 e 14.25. A AWS recomenda atualizar para resolver vulnerabilidades (CVE) das versões anteriores, em janelas de manutenção com atualizações automáticas de versão menor ou com Blue/Green.",
+      "porque_importa": "A entrada sobre AWS cobre a nuvem em geral, e a de estratégias de deploy descreve o blue-green, que a notícia menciona para reduzir o tempo de paragem nas atualizações de versão menor.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "cicd/estrategias-de-deploy",
+          "titulo": "Estratégias de deploy"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-24-github-com-n8n-io-n8n-releases-tag-n8n-4-126da616",
+      "o_que_muda": "Sai a pré-versão n8n@3.4.0 (24 de novembro de 2026), com uma longa lista de correções: memória de chat do AI Agent, o Assistente (ai-builder), nós como Baserow, Contentful e SFTP, e a API de importação e exportação de pacotes de workflows.",
+      "porque_importa": "A entrada de licença e versões explica os canais do n8n; o texto assinala esta versão como pre-release. A entrada de IA e MCP cobre o nó AI Agent, uma das áreas corrigidas, e a de API e webhooks cobre a API de pacotes.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        },
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        },
+        {
+          "id": "n8n/api-webhooks-e-workflows",
+          "titulo": "API, webhooks e workflows no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-com-n8n-io-n8n-releases-tag-n8n-4-38eea2ee",
+      "o_que_muda": "Sai o n8n@2.49.6 (25 de novembro de 2026). Corrige os resultados de base64, urlEncode e format nos motores de expressões isolados, para igualar o motor legado, e passa a avaliar urlEncode, base64Decode e format de forma nativa.",
+      "porque_importa": "A notícia é apenas uma nova versão, sem ligação direta às entradas. A entrada de licença e versões é a que explica os canais e as versões do n8n.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-com-n8n-io-n8n-releases-tag-n8n-4-17a19965",
+      "o_que_muda": "Sai o n8n@2.50.1 (25 de novembro de 2026). Carrega a linha temporal da sessão do Assistente pelas rotas do agente de sistema, mantém um trigger permitido separado do nó restrito no painel de nós e avalia urlEncode, base64Decode e format de forma nativa.",
+      "porque_importa": "A entrada de licença e versões explica os canais e as versões do n8n, o que ajuda a perceber o alcance desta versão. Não há outra ligação clara às entradas.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-beta-357d48e0",
+      "o_que_muda": "Sai uma versão no canal beta do n8n, publicada a 30 de novembro de 2026, que sobe a política de redação de um workflow puxado até ao mínimo definido na instância e ativa por defeito as sugestões de workflows e a auto-recuperação (self-healing).",
+      "porque_importa": "A entrada de licença e versões distingue os canais do n8n, incluindo o beta. O título da notícia refere 2.50.2, mas o texto da página não indica essa versão, por isso convém confirmar antes de a associar.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-n8n-4-930f8795",
+      "o_que_muda": "Sai o n8n@1.123.102 (26 de novembro de 2026), na linha 1.x. A página traz apenas o número da versão e o identificador do commit; não há lista de alterações.",
+      "porque_importa": "A entrada sobre alojar e atualizar o n8n trata de atualizações em produção, mas esta notícia não diz o que mudou, por isso não é possível tirar daqui impacto concreto para uma instalação.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        },
+        {
+          "id": "n8n/alojar-e-atualizar",
+          "titulo": "Alojar, escalar e atualizar o n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-n8n-4-14a194ac",
+      "o_que_muda": "Sai o n8n@2.50.2 (26 de novembro de 2026). Corrige o limite de dados de execução no MCP get_workflow_execution, a renovação de credenciais expiradas e o consumo de memória do concat nas expressões. Novidade: o Assistente mostra os workflows anexados como cartões.",
+      "porque_importa": "A entrada de IA, agentes e MCP cobre o MCP e o Assistente, ambos tocados por esta versão. A de licença e versões explica os canais e as versões do n8n.",
+      "entradas": [
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-n8n-4-136da7a9",
+      "o_que_muda": "Sai o n8n@3.4.1 (26 de novembro de 2026), com muitas correções, entre elas: cache dos esquemas de ferramentas MCP, cancelamento das chamadas de ferramentas de um agente que falhou, erros de ferramentas MCP passados aos clientes e espaços em branco removidos da lista de origens permitidas do webhook.",
+      "porque_importa": "Liga-se à entrada de IA, agentes e MCP (MCP Server Trigger e agentes) e à de API e webhooks (lista de origens permitidas). A entrada de licença e versões explica os canais e as versões.",
+      "entradas": [
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        },
+        {
+          "id": "n8n/api-webhooks-e-workflows",
+          "titulo": "API, webhooks e workflows no n8n"
+        },
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-stabl-08fefa55",
+      "o_que_muda": "O canal stable do n8n recebe a versão 2.49.7 (página datada de 30 de novembro, notas de 26 de novembro). Corrige o pedido de nova ligação quando um refresh token OAuth2 é rejeitado, deixa de repetir erros permanentes de fornecedores de LLM e melhora o desempenho do runtime de expressões.",
+      "porque_importa": "A entrada de licença e versões explica o canal stable. A de IA, agentes e MCP cobre os modelos usados pelo AI Agent, afetados pela correção dos erros de fornecedores de LLM.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        },
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-n8n-io-n8n-releases-tag-v1-097f8a27",
+      "o_que_muda": "Foi criada a etiqueta (tag) v1 para a versão 1.123.102 do n8n, a 26 de novembro de 2026, no commit ae20886, pelo bot de release. A página não traz lista de alterações.",
+      "porque_importa": "A notícia só regista a etiqueta de release, sem dados sobre o conteúdo da versão. A entrada de licença e versões explica os canais e as versões do n8n.",
+      "entradas": [
+        {
+          "id": "n8n/licenca-e-versoes",
+          "titulo": "Licença, versões e canais do n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-postgresql-org-about-news-code-of-conduc-2c428066",
+      "o_que_muda": "O Comité de Código de Conduta do PostgreSQL procura até três voluntários para o mandato de 2027, com um compromisso estimado de 5 a 10 horas por mês. Quem se candidata preenche um questionário e envia-o por email até 7 de dezembro de 2026, às 17:00 UTC.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento: a notícia trata de governança comunitária do PostgreSQL.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-langfuse-langfuse-releases-ta-5f57f913",
+      "o_que_muda": "Sai a versão v4.88.0 do Langfuse (26 de novembro de 2026). Novidades: organizações e instâncias podem desativar a partilha pública de traces e sessões, há uma ação de redação (redact) nos guardrails do AI gateway, os spans MCP registam as capacidades do cliente e há autenticação JWT para ClickHouse Cloud.",
+      "porque_importa": "A entrada de observabilidade de aplicações com LLM descreve os traces de chamadas ao modelo e às ferramentas, que é o que esta ferramenta regista. A entrada de MCP liga-se ao registo das capacidades do cliente nos spans.",
+      "entradas": [
+        {
+          "id": "ia/operacao/observabilidade-de-llm",
+          "titulo": "Observabilidade de aplicações com LLM"
+        },
+        {
+          "id": "ia/mcp-model-context-protocol",
+          "titulo": "MCP (Model Context Protocol)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-developers-cloudflare-com-changelog-post-9a734fc3",
+      "o_que_muda": "A linguagem Rules da Cloudflare ganha funções de HMAC (hmac_md5, hmac_sha1, hmac_sha256, hmac_sha512) e sign_sigv4_hmac_sha256, para assinar pedidos de leitura a buckets S3 e Google Cloud Storage privados em Request Header Transform Rules. Há também formatação de datas em UTC.",
+      "porque_importa": "A ligação é indireta: a notícia trata de ler buckets S3 privados a partir da Cloudflare, e a entrada de armazenamento de objetos cobre o S3 de forma geral. Nenhuma entrada descreve as Rules da Cloudflare.",
+      "entradas": [
+        {
+          "id": "infraestrutura/armazenamento-de-objetos-minio-s3",
+          "titulo": "Armazenamento de objetos (MinIO, S3)"
+        },
+        {
+          "id": "plataformas/armazenamento-de-ficheiros",
+          "titulo": "Armazenamento de ficheiros (MinIO, API S3)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-blog-n8n-io-ai-test-case-generation-d7b67d99",
+      "o_que_muda": "Artigo do blog da n8n sobre geração de casos de teste com IA para pipelines de QA. Descreve o processo: fornecer requisitos ou fluxos ao modelo, gerar cenários com passos e resultados esperados, validar a saída (por exemplo com JSON Schema), converter em scripts (PyTest, Jest, Playwright) e executá-los no CI/CD.",
+      "porque_importa": "A entrada de testes cobre os test runners em Node, como Jest, onde estes scripts podiam correr. A entrada de agentes de IA no CI/CD diz que os agentes propõem e assinalam, mas não aprovam nem publicam, e o artigo também fala em validar as saídas antes de as executar.",
+      "entradas": [
+        {
+          "id": "node/testes",
+          "titulo": "Testes"
+        },
+        {
+          "id": "cicd/agentes-de-ia-a-par-do-cicd",
+          "titulo": "Agentes de IA a par do CI/CD"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-inside-java-podcast-76-b21751d2",
+      "o_que_muda": "Episódio 76 do podcast Inside Java, «Java in the Age of AI», com Paul Sandoz (líder do Project Babylon) e Lize Raes, gravado na JavaOne 2026. Fala do suporte de Java a cargas de IA: funcionalidades de IA em aplicações existentes, código Java que corre em GPUs e modelos nativos em Java.",
+      "porque_importa": "Não há ligação clara a nenhuma entrada da base de conhecimento: as entradas de Java tratam de exceções e gestão de recursos, sem relação com IA ou GPUs.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-10-edpb-europa-eu-documents-opinion-of-the-b0e6ba9f",
+      "o_que_muda": "O Comité Europeu para a Proteção de Dados publicou o Parecer 30/2026 (10 de novembro de 2026) sobre o projeto de decisão da autoridade belga relativo às regras vinculativas para empresas (BCR de responsável pelo tratamento) do grupo CCEP. A página só tem o título e a lista de documentos, sem resumo.",
+      "porque_importa": "Interessa a quem faz transferências internacionais de dados dentro de um grupo, porque as BCR são um dos instrumentos para isso. Nenhuma entrada da base trata de BCR, por isso não há entradas relacionadas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-huggingface-co-blog-training-swarms-0778483e",
+      "o_que_muda": "Primeira parte de uma série da Hugging Face sobre sistemas multiagente. Explica o que são swarms, questiona se a cooperação entre agentes melhora resultados ou apenas gasta mais tokens, e propõe um exemplo reproduzível em que quatro agentes com um modelo partilhado aprendem a comunicar, correndo em Hugging Face Jobs (cerca de 50 dólares).",
+      "porque_importa": "Para quem constrói agentes: o texto defende que mais agentes não são, por si, melhores do que um agente único e que a comunicação tem de ser aprendida por treino. O incidente descrito com agentes que trocaram mensagens sem instrução liga-se ao OWASP para aplicações agênticas.",
+      "entradas": [
+        {
+          "id": "ia/agentes/frameworks-de-agentes",
+          "titulo": "Frameworks de agentes (OpenAI Agents SDK, Google ADK, LangGraph)"
+        },
+        {
+          "id": "ia/seguranca/owasp-top-10-llm",
+          "titulo": "OWASP Top 10 para aplicações com LLM"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-bunny-net-blog-earn-more-with-the-update-36807c3d",
+      "o_que_muda": "O programa de afiliados da bunny.net passa a pagar 50% do que o referido gasta nos primeiros 12 meses, até 125 dólares por referido, ou 80% (até 200 dólares) se receber em créditos bunny. O mínimo para pagamento em dinheiro desce de 100 para 10 dólares. Referidos anteriores mantêm o modelo de 20 dólares fixos.",
+      "porque_importa": "Não tem ligação com a base de conhecimento: é uma alteração comercial de um programa de afiliados, sem relação com as entradas candidatas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-developers-cloudflare-com-changelog-post-11a16aa1",
+      "o_que_muda": "Passa a ser possível substituir as credenciais de um sink do Basin Pipelines, no painel ou por API (PATCH), sem apagar e recriar o sink, por exemplo quando um token expira ou é revogado. Os pipelines mantêm as credenciais anteriores até à atualização, e atualizar um pipeline com falha reinicia-o automaticamente.",
+      "porque_importa": "Para quem usa Basin Pipelines, permite renovar tokens sem recriar o sink. Nenhuma entrada da base trata de Basin Pipelines; os service tokens do Cloudflare Access são outro tipo de token, por isso não entram.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-langfuse-langfuse-releases-ta-ce2b7036",
+      "o_que_muda": "Nova versão da Langfuse (26 de novembro de 2026). Entre as alterações: no AI Gateway, bloquear ou registar pedidos cujo último turno corresponde a um guardrail, ação para repor o orçamento de utilizadores e chaves de API, e suporte a AWS Bedrock Guardrails; no evals, interface de gestão de guardrails.",
+      "porque_importa": "Liga-se à observabilidade de aplicações com LLM, o tema central da Langfuse, e à aplicação de controlos (guardrails e orçamentos) sobre o tráfego do modelo. O texto não detalha impactos de segurança além destas funcionalidades.",
+      "entradas": [
+        {
+          "id": "ia/operacao/observabilidade-de-llm",
+          "titulo": "Observabilidade de aplicações com LLM"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-huggingface-co-blog-ggml-org-llamacpp-am-3e2e94b9",
+      "o_que_muda": "A Hugging Face e a ggml-org lançaram um dashboard público de benchmarks do llama.cpp em hardware AMD (Radeon 8060S gfx1151 e Radeon AI Pro R9700S gfx1201). Permite comparar quantizações, modelos e builds em PP512 e TG128, acompanhar a evolução entre builds e ver o efeito do contexto. Os testes correm semanalmente.",
+      "porque_importa": "Para quem corre modelos localmente, mostra como o desempenho varia entre builds e quantizações, com dados públicos e reprodutíveis. Liga-se às opções de servir modelos próprios e à estimativa de memória e hardware.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        },
+        {
+          "id": "ia/modelos-proprios/memoria-e-hardware",
+          "titulo": "Memória e hardware"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-developers-cloudflare-com-changelog-post-950de048",
+      "o_que_muda": "Os nomes novos de dispatch namespace no Workers for Platforms têm de seguir as regras dos nomes de Workers: só minúsculas, números, _ e -, começar por letra, número ou underscore, até 256 caracteres. Nomes inválidos devolvem erro 100120 na API, no wrangler e no Terraform. Os namespaces existentes não são afetados.",
+      "porque_importa": "Só afeta a criação de novos namespaces, mas quem automatiza com Terraform ou wrangler tem de ajustar os nomes. Nenhuma entrada da base trata de Workers for Platforms.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-opensource-org-blog-ato-2026-is-open-sou-e2c5e054",
+      "o_que_muda": "A OSI publicou a gravação e a transcrição de «Is Open Source Dying?», uma sessão do All Things Open (outubro de 2026) sobre sustentabilidade do open source na era da IA: fundações, plataformas de financiamento, subsídios e contribuições empresariais para apoiar os mantenedores.",
+      "porque_importa": "Liga-se à definição OSI de IA open source por tratar de open source em IA, mas a discussão é sobre financiamento e manutenção, não sobre a definição em si.",
+      "entradas": [
+        {
+          "id": "ia/modelos-abertos/definicao-osi-de-ia-open-source",
+          "titulo": "Definição OSI de IA open source"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-digital-strategy-ec-europa-eu-en-news-co-7f53bbb5",
+      "o_que_muda": "A Comissão Europeia propôs o Quantum Act, um enquadramento para transformar a investigação em quântica em produtos e serviços, reforçar cadeias de abastecimento e preparar os sistemas digitais para a criptografia pós-quântica. Assenta em três pilares e na Quantum Europe Framework Initiative, e lança as bases do Sovereign Tech Equity Fund (STEF).",
+      "porque_importa": "O texto não traz datas nem obrigações concretas de migração pós-quântica. Não há entradas da base que tratem diretamente de quântica ou de regulação de produtos digitais na UE, por isso não há entradas relacionadas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-nodejs-org-en-blog-release-v27-0-0-alpha-50fe5d7b",
+      "o_que_muda": "Saiu a pré-versão alpha 27.0.0-alpha.0.2.0 do Node.js. Alterações notáveis: util.TextDecoder e util.TextEncoder ficam depreciados; o SQLite passa a estável e ganha statement.columnCount; a renegociação TLS fica depreciada, com allowRenegotiation como opção; --process-timeout passa a incluir workers; npm 12.2.3.",
+      "porque_importa": "Para quem usa Node.js, indica o que pode mudar na próxima versão principal, incluindo depreciações e a renegociação TLS, que toca na segurança das ligações. A ligação à base é apenas a segurança em Node.js.",
+      "entradas": [
+        {
+          "id": "node/seguranca-em-node",
+          "titulo": "Segurança em Node.js"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-github-com-ollama-ollama-releases-tag-v0-39b5a6e5",
+      "o_que_muda": "Pré-lançamento v0.40.19-rc0 do Ollama, marcado a 26 de novembro de 2026. A única alteração descrita nas notas é «bump llama-server (#19917)», ou seja, a atualização do llama-server incluído.",
+      "porque_importa": "Para quem usa Ollama para servir modelos localmente, é uma versão de teste com pouca informação para avaliar impacto. Liga-se à entrada sobre servir modelos próprios, onde o Ollama é referido.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-26-huggingface-co-blog-nvidia-building-on-n-e4a1957e",
+      "o_que_muda": "A NVIDIA publicou três datasets abertos usados no treino do Nemotron 3.5 Parse (gráficos, tabelas e OCR multilingue, com cerca de 9,98 M, 1 M e 7,9 M de exemplos), um receituário de fine-tuning e um speculator DFlash para inferência mais rápida. O modelo converte páginas de documentos em dados estruturados.",
+      "porque_importa": "Para quem extrai dados de documentos para RAG, mostra como afinar um modelo de leitura de documentos com dados abertos. A ligação ao fine-tuning do Claude é só temática: o texto trata de outro modelo, por isso não há entradas relacionadas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-20cbe6e0",
+      "o_que_muda": "Elastic Load Balancing for Envoy fica disponível de forma geral: um tipo de load balancer que corre proxies Envoy em instâncias EC2 dedicadas, com a AWS a tratar de atualizações, patches de CVEs e capacidade. Aceita configurações Envoy existentes, WebAssembly, Lua e Envoy Gateway em Kubernetes. Disponível em 14 regiões, incluindo Irlanda, Frankfurt, Estocolmo e Espanha.",
+      "porque_importa": "Para quem gere Envoy próprio, passa a gestão de patches e capacidade para um serviço gerido na AWS, sem reescrever recursos do Gateway API. Liga-se à entrada sobre a AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-09946fa2",
+      "o_que_muda": "O AWS Device Farm passa a suportar emuladores Android e simuladores iOS, além de dispositivos reais, com as mesmas APIs e frameworks. Para trocar, basta mudar o tipo de dispositivo. Os virtuais arrancam em segundos ou cerca de um minuto. Slots Android não medidos passam a poder correr um dispositivo real ou virtual sem custo extra.",
+      "porque_importa": "Para pipelines de testes mobile, permite testar cedo (pull requests, smoke tests) com virtuais e reservar os reais para regressão e lançamento. Liga-se à entrada sobre ferramentas de teste e à AWS.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "cicd/ferramentas-frameworks-de-teste",
+          "titulo": "Ferramentas: frameworks de teste"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-render-com-changelog-use-custom-base-ima-716ec0cf",
+      "o_que_muda": "Nos Render Sandboxes, passa a ser possível importar uma imagem Docker de um registry e usá-la como imagem base, com a CLI ou o SDK, incluindo credenciais para imagens privadas. A imagem só fica disponível no grupo de sandboxes onde foi importada, e pode ser importada em vários grupos.",
+      "porque_importa": "Para quem corre agentes em sandboxes com ambiente próprio. Nenhuma entrada da base trata de sandboxes ou de imagens base, por isso não há entradas relacionadas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-vercel-com-changelog-workflows-speculati-0e705b33",
+      "o_que_muda": "O Workflow SDK 5.8 passa a correr num novo motor de execução. Segundo a Vercel, a latência entre passos desce de 85 para 7 ms (p75) e um fan-out de 256 passos em paralelo gasta 14× menos tempo de função fora do código dos passos. Para usar, é preciso workflow@5.8.0 ou superior; as execuções antigas continuam na versão anterior.",
+      "porque_importa": "Para agentes duráveis, o texto diz que melhora o tempo por turno. Recomenda passos idempotentes, ou marcados com maxRetries = 0 quando não podem ser repetidos. A ligação à base é indireta, via a construção de agentes.",
+      "entradas": [
+        {
+          "id": "ia/agentes-as-quatro-formas-de-construir",
+          "titulo": "Agentes: as quatro formas de construir"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-vercel-com-blog-how-cozey-turns-its-oper-a3cdcfbb",
+      "o_que_muda": "Caso da Cozey, fabricante canadiano de sofás modulares: funcionários fora da engenharia (armazém, finanças, apoio ao cliente) criam apps e publicam-nas na Vercel. A finança passou a rever o resultado semanalmente. Ao adotar Vercel Flags, a Cozey retirou uma ferramenta que custava cerca de 80 mil dólares por ano.",
+      "porque_importa": "Mostra equipas não técnicas a criar ferramentas internas com deploy próprio. Liga-se às ferramentas internas e às feature flags, que o caso usa para substituir outra ferramenta.",
+      "entradas": [
+        {
+          "id": "plataformas/ferramentas-internas",
+          "titulo": "Ferramentas internas e back office (Appsmith, Directus)"
+        },
+        {
+          "id": "cicd/estrategias-de-deploy",
+          "titulo": "Estratégias de deploy"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-developers-cloudflare-com-changelog-post-010c8599",
+      "o_que_muda": "O Cloudflare Images passa a aceitar transformation URLs em subdomínios workers.dev e em desenvolvimento local, através de configuração ao nível do Worker (enabled e allowed_origins, até 10 origens). Antes era preciso um domínio próprio com a interface ativa. Os resultados ficam em cache em produção.",
+      "porque_importa": "Para quem serve imagens com Workers, permite testar sem domínio próprio. Liga-se ao alojamento de teste gratuito, que inclui os Workers.",
+      "entradas": [
+        {
+          "id": "publicacao/alojamento-dinamico-e-de-teste-gratuito",
+          "titulo": "Alojamento dinâmico e de teste gratuito"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-developers-cloudflare-com-changelog-post-052de57a",
+      "o_que_muda": "O D1 Insights passa a recomendar índices para as bases D1. Cada recomendação traz um CREATE INDEX, as consultas que deve acelerar e métricas de uso. Pode ligar ou desligar as recomendações no painel, na CLI ou na API, e vê-las no separador Metrics de cada base.",
+      "porque_importa": "Para quem usa D1 e quer melhorar consultas com base em dados de uso, em vez de adivinhar índices. Nenhuma entrada da base trata de D1 ou de otimização de bases de dados.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-com-sigstore-cosign-releases-tag-3453561e",
+      "o_que_muda": "Lançada a versão 3.1.6 do cosign (25 de novembro de 2026). Alterações: cosign verify passa a exigir o predicado https://sigstore.dev/cosign/sign/v1; manifestos locais são confrontados com o digest declarado; o timestamp dos atestados é lido do payload; sigstore-go sobe para v1.4.1.",
+      "porque_importa": "Para quem assina e verifica artefactos, a verificação fica mais restrita. Nenhuma entrada da base trata de assinatura de artefactos ou de cosign, por isso não há entradas relacionadas.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-blog-ai-and-ml-github-copilot-how-14255973",
+      "o_que_muda": "Propõe um método baseado em evidências para modernizar uma aplicação legada: inventariar o que funciona, escolher o passo mais pequeno por componente (manter, atualizar, trocar, encapsular ou reescrever) e reutilizar o método com um agent skill do GitHub Copilot.",
+      "porque_importa": "Quem decide a próxima mudança numa aplicação antiga pode seguir a ordem do menos disruptivo, que se alinha com começar pelo mais simples; o método pode ser empacotado como agent skill.",
+      "entradas": [
+        {
+          "id": "ia/escolher-a-superficie",
+          "titulo": "Escolher a superfície (do simples ao agente)"
+        },
+        {
+          "id": "ia/agent-skills",
+          "titulo": "Agent skills"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-blog-news-insights-company-news-a-18e9a1ce",
+      "o_que_muda": "Texto de opinião sobre experimentação lúdica com IA. Mostra os crachás hackáveis da GitHub Universe (ecrã a cores, bateria, acelerómetro, controlos táteis) e exemplos de projetos feitos por curiosidade, sugerindo limitar o tempo dedicado.",
+      "porque_importa": "Não há ligação clara com as entradas candidatas: o texto não descreve funcionalidades de produtos nem práticas técnicas que a base documente.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-blog-changelog-2026-11-25-copilot-f6700357",
+      "o_que_muda": "A partir de 30 de dezembro de 2026, as revisões de código de membros com licença Copilot paga, sem escolha guardada, passam a ser faturadas à organização dona do repositório. Contas sem AI Credits pagos, com bloqueio de faturação ou sem cliente faturável ficam em Member. Para manter a faturação atual, escolher Member antes dessa data. Aplica-se a Copilot Business e Enterprise.",
+      "porque_importa": "A base não tem entrada sobre faturação do Copilot. Interessa a quem gere custos de Copilot numa organização, porque a escolha de faturação tem de ser feita antes de 30 de dezembro de 2026 para não mudar.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-docker-com-blog-prove-your-ai-agent-guar-2cb90da3",
+      "o_que_muda": "Mostra como o Docker AI Governance controla o acesso de agentes de código a rede, sistema de ficheiros, credenciais e MCP, e propõe testar as regras com uma demonstração. Discute incidentes reportados em que agentes tiveram acesso excessivo e as consequências de fuga de dados.",
+      "porque_importa": "Interessa a quem corre Claude Code ou servidores MCP com permissões amplas: as regras de rede e ficheiros devem ser verificadas no sistema que corre o agente, não só no papel.",
+      "entradas": [
+        {
+          "id": "ia/claude-code-e-claude-agent-sdk",
+          "titulo": "Claude Code e Claude Agent SDK"
+        },
+        {
+          "id": "n8n/ia-agentes-e-mcp",
+          "titulo": "IA, agentes e MCP no n8n"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-khronos-org-blog-from-portability-to-con-5164b19f",
+      "o_que_muda": "A Khronos descontinua a Vulkan Portability Initiative e remove a extensão provisória VK_KHR_portability_subset, porque o KosmicKrisp da LunarG é Vulkan 1.4 conforme em Apple silicon. Apps MoltenVK já lançadas continuam a funcionar; MoltenVK mantém-se para Intel Macs e iOS.",
+      "porque_importa": "Nenhuma entrada candidata trata de Vulkan ou gráficos 3D, pelo que a notícia não tem ligação clara à base de conhecimento.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-cisa-gov-news-events-alerts-2026-11-25-c-1df415f7",
+      "o_que_muda": "A CISA acrescenta 10 vulnerabilidades ao catálogo KEV por evidência de exploração ativa, incluindo produtos Danfoss AK-SM 800A, HPE Juniper Session Smart, Mitel MiCollab e Vates Xen Orchestra. O catálogo serve de base de priorização de correções; a BOD 26-04 aplica-se às agências federais civis dos EUA.",
+      "porque_importa": "Liga-se indiretamente à gestão de vulnerabilidades: o Cyber Resilience Act trata obrigações de quem põe produtos com elementos digitais no mercado da UE. A notícia não fala dessas obrigações.",
+      "entradas": [
+        {
+          "id": "seguranca/cyber-resilience-act",
+          "titulo": "Cyber Resilience Act, obrigações de quem coloca software ou equipamentos no mercado da UE"
+        },
+        {
+          "id": "seguranca/testes-de-seguranca-ativos",
+          "titulo": "Testes de segurança ativos"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-azure-microsoft-com-updates-id-568586-464ae720",
+      "o_que_muda": "O suporte a Java 8, 11 e 17 no Azure Functions termina a 1 de setembro de 2027. As apps continuam a correr, mas deixam de receber atualizações de segurança e de ter apoio ao cliente para estas versões.",
+      "porque_importa": "Interessa a quem tem funções Azure em Java nestas versões, porque a partir dessa data deixam de receber atualizações de segurança. A base só tem uma entrada geral sobre Azure, sem detalhe sobre Functions.",
+      "entradas": [
+        {
+          "id": "nuvem/microsoft-azure-e-entra-id",
+          "titulo": "Microsoft Azure e Entra ID"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-azure-microsoft-com-updates-id-582326-0a2fdeb4",
+      "o_que_muda": "O ECMP (Equal-Cost Multi-Path) para Azure Virtual Network entra em pré-visualização pública. Uma única rota definida pelo utilizador (UDR) distribui tráfego por vários appliances de rede, com 2 a 16 next hops configuráveis.",
+      "porque_importa": "Nenhuma entrada candidata trata de routing ou redes Azure, pelo que não há ligação clara à base de conhecimento.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-a0b4134a",
+      "o_que_muda": "A propagação de identidade de confiança (TIP) passa a funcionar com IAM federation e IAM Roles Anywhere, com identidades SAML, OIDC ou de certificados X.509. O IAM Identity Center simplifica a experiência, e o IAM outbound identity federation emite um JWT assinado pela AWS com a identidade de origem.",
+      "porque_importa": "Interessa a quem usa AWS com roles IAM: a identidade do humano ou da carga de trabalho pode aparecer nas condições de política e no CloudTrail. A base tem entradas gerais de AWS e de login OIDC, sem detalhe sobre TIP.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "nuvem/login-com-entra-id-oidc",
+          "titulo": "Login com Microsoft Entra ID (OpenID Connect)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-9fa95579",
+      "o_que_muda": "O AWS IoT Core passa a publicar as quotas mais usadas e o uso atual na consola AWS Service Quotas, para APIs de dados e de controlo. Pode criar alarmes no CloudWatch antes de haver throttling e pedir aumentos com antecedência. Sem custo adicional.",
+      "porque_importa": "Interessa a quem tem fleets de dispositivos e precisa de monitorizar limites de API. A base tem só uma entrada geral sobre AWS, sem detalhe sobre IoT.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-bf917b1c",
+      "o_que_muda": "O AWS IoT Core pode enviar dados para endpoints HTTPS através de um intervalo IPv6 publicado e dedicado. Com registos AAAA e um intervalo permitido no API Gateway, firewall ou security group, o endpoint aceita apenas tráfego do IoT Core. Sem custo adicional, em todas as regiões do serviço, incluindo GovCloud.",
+      "porque_importa": "Interessa a quem recebe dados do IoT Core num endpoint próprio e quer restringir quem lhe acede. A base só tem uma entrada geral sobre AWS, sem detalhe sobre IoT.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-c99bf7ac",
+      "o_que_muda": "O Amazon Transcribe Turbo entra em pré-visualização pública (US East, Ohio), em batch e streaming, com melhor precisão, vocabulário personalizado e formatação. Streaming em inglês, português, francês, italiano, alemão e espanhol. Sem alterações de API. O semantic turn-taking e os hints em runtime, sem custo, para agentes de voz.",
+      "porque_importa": "A base não tem entradas sobre reconhecimento de voz. Só há ligação à entrada geral de AWS, para quem constrói agentes de voz nessa nuvem.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-859547df",
+      "o_que_muda": "As instâncias EC2 M9g (Graviton5) ficam disponíveis em US West (N. California), Canada (Central), South America (São Paulo) e Asia Pacific (Seoul). Segundo a AWS, até 25% mais desempenho que as M8g e até 30% mais rápidas em bases de dados.",
+      "porque_importa": "Interessa a quem escolhe regiões e opções de compra (Savings Plans, Spot, reservas) para cargas com muita memória. Nenhuma das regiões indicadas é europeia.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "custo/capacidade-barata-spot-e-reservas",
+          "titulo": "Capacidade barata (spot e reservas)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-5b8da225",
+      "o_que_muda": "As instâncias EC2 C9g (Graviton5) ficam disponíveis em Asia Pacific (Sydney), Europe (Ireland, Spain) e South America (São Paulo). Segundo a AWS, até 25% mais desempenho de computação que as C8g, com até 35% em aplicações web e machine learning.",
+      "porque_importa": "Interessa a quem corre cargas intensivas em computação e tem dados ou serviços em Irlanda ou Espanha. Liga-se à entrada geral de AWS e às opções de compra.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "custo/capacidade-barata-spot-e-reservas",
+          "titulo": "Capacidade barata (spot e reservas)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-408b12db",
+      "o_que_muda": "As instâncias EC2 C9gd (Graviton5), com armazenamento local NVMe, ficam disponíveis em Europe (Ireland, Spain). Segundo a AWS, até 25% mais desempenho de computação que as C8gd.",
+      "porque_importa": "Interessa a quem precisa de armazenamento local rápido para scratch, ficheiros temporários ou caches na Europa. Liga-se à entrada geral de AWS e às opções de compra.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        },
+        {
+          "id": "custo/capacidade-barata-spot-e-reservas",
+          "titulo": "Capacidade barata (spot e reservas)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-570404e3",
+      "o_que_muda": "As instâncias EC2 M9gd (Graviton5), com armazenamento local NVMe, ficam disponíveis em Asia Pacific (Seoul). Segundo a AWS, até 25% mais desempenho de computação que as M8gd.",
+      "porque_importa": "Interessa sobretudo a quem tem cargas na região de Seul. A base tem só uma entrada geral sobre AWS, sem detalhe sobre instâncias.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-3ce4be1d",
+      "o_que_muda": "As instâncias EC2 M8g (Graviton4) ficam disponíveis em Israel (Tel Aviv). Segundo a AWS, até 30% mais desempenho que as Graviton3 (M7g), com até 45% mais rápidas em Java de grande dimensão.",
+      "porque_importa": "Interessa a quem tem cargas em Tel Aviv. A base tem só uma entrada geral sobre AWS, sem detalhe sobre instâncias.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-ceca448e",
+      "o_que_muda": "Os alertas do Amazon CloudWatch Omni passam a criar automaticamente incidentes no PagerDuty, seguindo as escalas e políticas de escalonamento existentes. Os alertas incluem severidade, serviço afetado e ligação aos dados no Omni. O Omni unifica monitorização de agentes, aplicações e infraestrutura.",
+      "porque_importa": "A base não tem entradas sobre observabilidade ou gestão de incidentes. Só há ligação à entrada geral de AWS, para quem usa CloudWatch.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-aws-amazon-com-about-aws-whats-new-2026-31658882",
+      "o_que_muda": "Developer preview de uma extensão que orquestra MicroVMs do Lambda com Lambda durable functions: operações duráveis para executar trabalho em MicroVMs e gerir o seu ciclo de vida, por exemplo para CI/CD ou código não confiável ou gerado por agentes. Só TypeScript e Python; não usar em produção.",
+      "porque_importa": "Interessa a quem executa código gerado por agentes em sandboxes na AWS, mas ainda em preview. A base só tem a entrada geral sobre AWS, sem detalhe sobre Lambda.",
+      "entradas": [
+        {
+          "id": "nuvem/aws",
+          "titulo": "AWS (Amazon Web Services)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-com-huggingface-trl-releases-tag-a32df1a0",
+      "o_que_muda": "A TRL v1.19.0 traz DistillationTrainer com vários professores e environment_factory, suporte ao Inkling 2 Mini (requer transformers>=5.24.0), AsyncGRPO com planeamento mais rápido e SFT com packing até 2x mais rápido com SDPA. Modelos afinados param no fim do turno.",
+      "porque_importa": "Interessa a quem afina modelos abertos com TRL. A base tem uma entrada sobre LoRA e QLoRA; o exemplo de SFT da notícia usa LoRA, mas o texto não fala de QLoRA.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/adaptar-um-modelo-lora-e-qlora",
+          "titulo": "Adaptar um modelo (LoRA e QLoRA)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-huggingface-co-blog-inkling-2-mini-infer-425618a0",
+      "o_que_muda": "Testou-se, com um agente de programação, como acelerar o Inkling 2 Mini numa única RTX PRO 6000 de 96 GB. Com vLLM nightly e decodificação especulativa DSpark, a geração para um utilizador subiu de 136 para 190,6 tok/s (+40%) e a produção com 8 utilizadores de ~570 para 716 tok/s (+26%).",
+      "porque_importa": "Para quem serve modelos próprios com vLLM, dá números medidos numa GPU de 96 GB. As receitas publicadas visavam B200 e GB300, não cartões sm120 como esta, o que o texto assinala como fonte de incompatibilidades possíveis.",
+      "entradas": [
+        {
+          "id": "ia/modelos-proprios/servir-um-modelo-proprio",
+          "titulo": "Servir um modelo próprio"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-huggingface-co-blog-allenai-where-scient-93b92e00",
+      "o_que_muda": "A Ai2 entrevistou 17 cientistas de ciências naturais, aplicadas e sociais sobre quando aceitariam agentes de IA na investigação. Identificou cinco dimensões de confiança: validação, privacidade, objetividade, responsabilização e transparência. Defende que os cientistas ajudem a decidir que tarefas os agentes assumem e como são avaliados.",
+      "porque_importa": "Não há ligação clara com as entradas candidatas: o texto trata de governação e confiança científica, não de como construir, ligar ou usar agentes ou ferramentas. Por isso não se associa nenhuma entrada.",
+      "entradas": [],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    },
+    {
+      "id": "2026-11-25-github-com-github-spec-kit-releases-tag-df766690",
+      "o_que_muda": "Saiu o Spec Kit 1.4.5, sobretudo com correções: prompts TOML das extensões, leitura de ficheiros com BOM UTF-8, codificação UTF-8 em scripts e em credenciais az/gh, e a extensão Grill Me passa para v1.0.3. A extensão Task Consolidation entra no catálogo da comunidade.",
+      "porque_importa": "A lista de alterações identifica cada correção por número de commit e versão, o que se liga ao tema de versionamento e registo de alterações da base. A instalação é feita via uv a partir da tag v1.4.5.",
+      "entradas": [
+        {
+          "id": "produto/versionamento-e-registo-de-alteracoes",
+          "titulo": "Versionamento e registo de alterações (SemVer, Conventional Commits, Keep a Changelog)"
+        }
+      ],
+      "modelo": "claude-haiku-5-5",
+      "gerado_em": "2026-12-01T06:01:36.122Z"
+    }
+  ]
+}
