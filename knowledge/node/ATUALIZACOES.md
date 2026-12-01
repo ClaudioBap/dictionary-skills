@@ -4,6 +4,7 @@ Novidades com confiança alta ou média (as de média levam «Confiança: media�
 
 ## Node.js (versões)
 
+- **2026-11-30** em [Versões e runtime](versoes-e-runtime.md): A tabela de versões do Node.js mostra a linha v26 (Lithium) como LTS com data de 30 de novembro de 2026, e o blog publicou o Node.js 26.14.0 como LTS no mesmo dia. A v24 (Krypton) também aparece como LTS com a mesma data (interpretação: a coluna pode indicar o início de uma nova fase). Fonte: [Node.js: versões](https://nodejs.org/en/about/previous-releases). Confiança: media. Adicionado a 2026-12-01.
 - **2026-10-28** em [Versões e runtime](versoes-e-runtime.md): Começaram as versões Alpha do Node.js 27, a primeira linha com o calendário novo. A partir do 27 sai uma linha por ano: Alpha durante seis meses a partir de outubro, Current em abril (27.0.0 a 2027-04-22), LTS em outubro (2027-10-20) e fim de suporte a 2030-04-30. Todas as linhas passam a LTS e ficam Active LTS nos 30 meses de suporte, sem fase Maintenance. As versões Alpha (ex.: `27.0.0-alpha.0.0.0`) trazem alterações incompatíveis e não entram no critério de produção desta entrada. Fonte: [Node.js: calendário de releases](https://github.com/nodejs/Release). Confiança: alta. Adicionado a 2026-11-25.
 
 ## Node.js (segurança)

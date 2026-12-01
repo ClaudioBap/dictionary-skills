@@ -6,7 +6,8 @@ paginas: []
 fonte: "Documentação, preços, termos e política de privacidade oficiais da Mistral AI (docs.mistral.ai, mistral.ai/pricing, help.mistral.ai e legal.mistral.ai), ligados em cada ponto; consultados a 2026-11-25, páginas sem data salvo indicação. Não vem do PDF."
 data_lancamento: null
 confianca: media
-verificado_em: 2026-11-25
+verificado_em: 2026-12-01
+editado_em: 2026-12-01
 ---
 
 # Mistral API: modelos, preços, dados e inferência na UE
@@ -15,7 +16,7 @@ verificado_em: 2026-11-25
 
 ## Conteúdo
 
-- Modelos de texto e multimodais em serviço, com identificador e contexto: Mistral Large 4 (v26.10, `mistral-large-4-0`, alias `mistral-large`, 1M de contexto, pesos com a «Mistral Ecosystem Open Weight License»), Mistral Small 4 (v26.03, `mistral-small-2603`, alias `mistral-small-latest`, 256K, Apache 2.0) e Ministral 3 de 14B, 8B e 3B (v25.12). A Mistral serve também modelos de terceiros: DeepSeek V4.1 Flash 1017, GLM 5.3 e GLM 5.3 Flash. Há ainda modelos de OCR (OCR 4.1), áudio (Voxtral), código (Codestral), embeddings (Mistral Embed e Codestral Embed) e moderação (Mistral Moderation 2). Fonte: [Models](https://docs.mistral.ai/models), [Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4), [Mistral Small 4](https://docs.mistral.ai/models/mistral-small-4)
+- Modelos de texto e multimodais em serviço, com identificador e contexto: Mistral Large 4 (v26.10, `mistral-large-4-0`, alias `mistral-large`, 1M de contexto, pesos com a «Mistral Ecosystem Open Weight License»), Mistral Small 4 (v26.03, `mistral-small-2603`, alias `mistral-small-latest`, 256K, Apache 2.0) e Ministral 3 de 14B, 8B e 3B (v25.12). A Mistral serve também modelos de terceiros: DeepSeek V4.1 Flash 1017, GLM 5.3 e GLM 5.3 Flash. Há ainda modelos de OCR (OCR 4.1), áudio (Voxtral), código (Codestral, mas o Codestral 25.08, `codestral-2508` e o alias `codestral-latest`, está descontinuado desde 30 de novembro de 2026 e é retirado a 31 de dezembro de 2026, pelo que quem o usa tem de migrar antes dessa data), embeddings (Mistral Embed e Codestral Embed) e moderação (Mistral Moderation 2). Fonte: [Models](https://docs.mistral.ai/models), [Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4), [Mistral Small 4](https://docs.mistral.ai/models/mistral-small-4)
 - Descontinuados com substituto indicado na tabela «Deprecated & retired models»: Mistral Medium 3.5 (`mistral-medium-3-5`) passa para o Mistral Large 4; Mistral Medium 3 e 3.1, Magistral Medium 1.2, Devstral 2, Pixtral Large e Mistral Large 2.1 passam para o Medium 3.5; Mistral Small 3.2 e Magistral Small 1.2 para o Small 4; OCR 4.0 e anteriores para o OCR 4.1; GLM 5.2 para o GLM 5.3. As datas de descontinuação e retirada estão na tabela num formato que não diz se é dia/mês ou mês/dia; confirmar na ficha de cada modelo. Fonte: [Models](https://docs.mistral.ai/models)
 - Ciclo de vida: «Labs», «Public Preview», «General Availability», «Deprecated» e «Retired». Os modelos Labs têm o prefixo `labs-` e podem mudar sem aviso; os Public Preview custam o mesmo que os GA, admitem «silent updates» e não têm garantia de chegar a GA; os GA não têm «silent updates». Aviso de descontinuação: 1 mês para Labs, Public Preview e modelos de terceiros, 6 meses para GA. Depois da retirada, os pedidos dão «404». Usar um alias pode trazer mudanças de comportamento e de preço; para controlo, fixar a versão `major.minor`. Fonte: [Model lifecycle policy](https://docs.mistral.ai/inference/model-lifecycle)
 - Preços em dólares por milhão de tokens, entrada / entrada em cache / saída: Mistral Large 4 a 0,7 / 0,07 / 2,1; Mistral Small 4 a 0,15 / sem cache / 0,6; Ministral 3 14B a 0,2 / sem cache / 0,2, 8B a 0,15 / sem cache / 0,15 e 3B a 0,1 / sem cache / 0,1; DeepSeek V4.1 Flash 1017 a 0,3 / 0,007 / 1,2; GLM 5.3 a 1,4 / 0,14 / 4,4; GLM 5.3 Flash a 0,15 / 0,03 / 0,5; Codestral a 0,3 / sem cache / 0,9; Mistral Embed a 0,1 e Codestral Embed a 0,15 na entrada; Mistral Moderation 2 grátis. O OCR cobra-se por 1000 páginas (OCR 4.1 a 4 USD) e a voz por minuto (Voxtral Mini Transcribe 3 a 0,0035 USD). A tabela também mostra os preços em euros. Fonte: [Pricing](https://docs.mistral.ai/inference/pricing)
@@ -37,3 +38,7 @@ verificado_em: 2026-11-25
 - [Famílias de modelos abertos e licenças](../modelos-abertos/familias-de-modelos-abertos-e-licencas.md) (Construir com IA)
 
 Fonte: documentação, preços, termos e política de privacidade oficiais da Mistral AI (docs.mistral.ai, mistral.ai/pricing, help.mistral.ai e legal.mistral.ai), ligados em cada ponto; consultados a 2026-11-25, páginas sem data salvo indicação. Não vem do PDF.
+
+## Histórico
+
+- **2026-11-30**: antes, «Há ainda modelos de OCR (OCR 4.1), áudio (Voxtral), código (Codestral), embeddings (Mistral Embed e Codestral Embed) e moderação (Mistral Moderation 2).» (documentação, preços, termos e política de privacidade oficiais da Mistral AI, consultados a 2026-11-25, não vem do PDF). Mudou porque a página de modelos da Mistral passou a listar o codestral-2508 e o alias codestral-latest como descontinuados a 30 de novembro de 2026, com retirada a 31 de dezembro de 2026. Fonte: [Mistral: modelos](https://docs.mistral.ai/models/). Confiança: media. Editado a 2026-12-01.
