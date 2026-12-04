@@ -14,4 +14,13 @@ Novidades com confiança alta ou média (as de média levam «Confiança: media�
 
 ## Vercel
 
+- **2026-12-03** em [Certificados TLS e HTTPS](certificados-tls.md): A Vercel indica que os domínios que aloja já usam TLS com troca de chaves pós-quântica híbrida (X25519MLKEM768) por omissão desde 7 de novembro de 2025. Os certificados RSA-2048 passam a ECDSA P-384 à medida que renovam, sem ação do cliente, e recomenda-se migrar aplicações em Node.js 20 ou anterior para Node.js 24 ou posterior. Fonte: [Vercel Changelog](https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography). Confiança: alta. Adicionado a 2026-12-04.
 - **2026-11-25** em [Alojamento pago e empresarial](alojamento-pago-e-empresarial.md): As equipas Pro que já existiam deixam de ter um slot de build Standard incluído: os builds Standard passam à faturação por uso das outras máquinas de build, a 0,014 USD por minuto de build, abatidos ao crédito mensal de uso. A página não dá a data de entrada em vigor. Fonte: [Vercel changelog: Standard builds for existing Pro teams have moved to usage-based billing](https://vercel.com/changelog/standard-builds-for-existing-pro-teams-have-moved-to-usage-based-billing). Confiança: alta. Adicionado a 2026-11-26.
+
+## Let's Encrypt
+
+- **2026-12-03** em [Certificados TLS e HTTPS](certificados-tls.md): A Let's Encrypt recomenda que os clientes ACME peçam por omissão certificados ECDSA de 384 bits e certificados RSA de 3072 bits. Prevê ter Merkle Tree Certificates (MTC, com ML-DSA) em disponibilidade geral em princípio no início de fevereiro de 2027, sem calendário firme, e recomenda que os clientes ACME suportem MTC, perfis e ML-DSA. Fonte: [Let's Encrypt](https://letsencrypt.org/2026/12/03/crypto-algorithms.html). Confiança: alta. Adicionado a 2026-12-04.
+
+## Netlify
+
+- **2026-12-04** em [Certificados TLS e HTTPS](certificados-tls.md): A Netlify usa troca de chaves pós-quântica híbrida (X25519 com ML-KEM) por omissão em todos os sites, quando o navegador a suporta. Os certificados TLS continuam com assinaturas clássicas; o Chrome e o Let's Encrypt preveem lançar certificados pós-quânticos em 2027, e a renovação ACME automática permite rodar chaves depressa. Quem faz proxy para origens próprias deve garantir suporte a X25519MLKEM768, com P-384 como alternativa. Fonte: [Netlify Blog](https://www.netlify.com/blog/netlify-post-quantum-posture/). Confiança: alta. Adicionado a 2026-12-04.
