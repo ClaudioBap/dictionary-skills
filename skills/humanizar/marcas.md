@@ -88,7 +88,9 @@ Uma ferramenta enche o ecrã de listas com bolas e de filtros em comprimidos red
 
 ### Navegação e deslocamento
 
-Uma ferramenta liga cada página a um pai fixo e deixa o browser resolver o que não cabe com barras de scroll. Uma pessoa pensa em de onde se vem e no que se vê de uma vez (pedidos do Cláudio de 2026-11-22; `knowledge/design/navegacao-e-arquitetura-de-informacao.md` e `tabelas-e-dados-densos.md`).
+Uma ferramenta liga cada página a um pai fixo e deixa o browser resolver o que não cabe com barras de scroll. Uma pessoa pensa em de onde se vem e no que se vê de uma vez (pedidos do Cláudio de 2026-11-22 e de 2026-12-07; `knowledge/design/navegacao-e-arquitetura-de-informacao.md` e `tabelas-e-dados-densos.md`).
+
+Estas marcas confirmam-se sempre a usar o ecrã a correr, e não só a ler o código: descer a página até ao fundo, abrir o painel mais alto e fazer cada ação de ponta a ponta. Ler o código deixou-as passar mais de uma vez.
 
 | Marca | O que uma pessoa faz | Quem apanha |
 |---|---|---|
@@ -97,6 +99,7 @@ Uma ferramenta liga cada página a um pai fixo e deixa o browser resolver o que 
 | Painel preso mais alto do que o ecrã: para lhe ver o fundo, desloca-se a página toda | Lista e detalhe presos com a altura do ecrã, cada um com o seu scroll, e a roda num não mexe no resto | L |
 | Lista ao lado que desce muito abaixo do bloco vizinho e deixa um espaço vazio no meio | As primeiras que cabem e «Ver todas as N», que abre o resto ali mesmo | L |
 | Uma ação que pede confirmação e depois abre outro ecrã onde se volta a escolher | Um toque faz o trabalho todo, de A a Z; só se pergunta quando há uma decisão que é mesmo da pessoa | L |
+| Cabeçalho da aplicação que sai do ecrã quando se desce a página: a barra de cima, com a área, a conta e os separadores, desaparece e para mudar de sítio é preciso voltar ao topo | O cabeçalho fica preso no topo em todas as páginas da aplicação (`position: sticky`), e o scroll acontece no conteúdo por baixo dele; no telemóvel também, com a barra mais baixa | L |
 
 ### Informação a mais
 
