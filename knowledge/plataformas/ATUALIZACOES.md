@@ -13,3 +13,7 @@ Novidades com confiança alta ou média (as de média levam «Confiança: media�
 ## Keycloak
 
 - **2026-11-05** em [Autenticação e SSO (Keycloak, OpenID Connect)](autenticacao-e-sso.md): O Keycloak 26.8.2 corrige dezenas de falhas de segurança, entre elas a tomada de conta no login com identificação primeiro nas Organizations (CVE-2026-112208), o sequestro de sessão por `id_token_hint` injetado (CVE-2026-107124), o Device Authorization Grant a contornar `minimum.acr.value` (CVE-2026-105305), negação de serviço sem autenticação no endpoint SAML (CVE-2026-107123), XSS armazenado na página de login (CVE-2026-107889), a emissão de tokens da vítima por um `sub` injetado no CIBA (CVE-2026-97174) e a tomada do realm por um gestor de cliente (CVE-2026-97847). As notas pedem para ler o guia de migração antes de atualizar. Fonte: [Keycloak 26.8.2](https://github.com/keycloak/keycloak/releases/tag/26.8.2). Confiança: alta. Adicionado a 2026-11-26.
+
+## WordPress
+
+- **2026-12-08** em [CMS e headless (WordPress, Directus, Strapi)](cms-e-headless.md): Saiu o WordPress 7.2 «Vince», com o novo tema por defeito Ipsum, suporte para PHP 8.6, APIs Entity Fields, Entity Actions e Abilities alargadas, e carregamento individual de scripts e folhas de estilo no administrador. Fonte: [WordPress News](https://wordpress.org/news/2026/12/vince/). Confiança: alta. Adicionado a 2026-12-09.
