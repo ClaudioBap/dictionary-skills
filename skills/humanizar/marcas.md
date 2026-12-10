@@ -73,6 +73,7 @@ As marcas de texto repetem a regra «Sem marcas de escrita de IA» de `../orches
 | Tipografia por omissão da ferramenta (a mesma fonte em todos os projetos) | A tipografia do cliente, ou uma escolhida com razão | L |
 | Estados vazios, de erro e de carregamento ausentes ou iguais em todos os ecrãs | Cada estado diz o que aconteceu e o que fazer a seguir, com as palavras do domínio | L |
 | Tudo responsivo por empilhar | Prioridades diferentes por ecrã: o que fica, o que sai, o que encolhe | L |
+| Tudo comprimido ao centro num ecrã largo: a página com uma largura máxima apertada e margens vazias dos lados, janelas e formulários estreitos e compridos que obrigam a descer, separadores cortados à direita | A página usa a largura que o ecrã tem, com margens proporcionais: painéis, tabelas e listas crescem, e só os parágrafos guardam uma linha legível (75 a 80 caracteres). Num ecrã largo, uma janela ou formulário com muitos campos vai em colunas e cabe sem descer; os separadores passam a uma segunda linha em vez de se esconderem. No telemóvel, uma coluna. Confirma-se a usar o ecrã num monitor largo e num portátil | L |
 
 ### Listas, filtros e tabelas
 
